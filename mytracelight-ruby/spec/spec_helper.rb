@@ -9,7 +9,7 @@ require "timecop"
 require "simplecov"
 require "rspec/retry"
 require "redis"
-require "stackprof" unless RUBY_PLATFORM == "java"
+require "stackprof" unless RUBY_PLATFORM == "java" || Gem.win_platform?
 begin
   require "vernier"
 rescue LoadError

@@ -41,7 +41,7 @@ RSpec.describe 'GraphQL' do
         end
 
         it 'enables the mytracelight tracer' do
-          expect(MySchema.trace_modules_for(:default)).to include(::GraphQL::Tracing::MyTraceLightTrace)
+          expect(MySchema.trace_modules_for(:default)).to include(MyTraceLight::GraphQLTrace)
         end
 
         it 'adds graphql spans to the transaction' do

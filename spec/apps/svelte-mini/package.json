@@ -13,7 +13,7 @@
     "vite": "^8.0.16"
   },
   "dependencies": {
-    "@sentry/svelte": "~10.5"
+    "@mytracelight/svelte": "file:../../../../mytracelight-javascript/packages/svelte"
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "~4.46"

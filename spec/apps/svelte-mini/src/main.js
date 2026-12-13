@@ -1,4 +1,4 @@
-import * as MyTraceLight from "@sentry/svelte";
+import * as MyTraceLight from "@mytracelight/svelte";
 import { mount } from "svelte";
 import App from "./App.svelte"
 

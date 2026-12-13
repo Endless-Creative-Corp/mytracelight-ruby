@@ -1,5 +1,5 @@
 {
-  "name": "sentry-ruby toolchain",
+  "name": "mytracelight-ruby toolchain",
   "id": "tools",
   "version": "1.0.0",
   "description": "Installs development dependencies required by the Ruby SDK to run all tests",

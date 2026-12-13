@@ -25,9 +25,9 @@ RSpec.describe "ActiveJob distributed tracing", type: :e2e, if: Test::Helper.act
     # sentry-trace header — proof the browser SDK propagated tracing
     # state to the Rails request.
     headers = http_txn.dig("request", "headers") || {}
-    sentry_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
-    expect(sentry_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
-    incoming_trace_id = sentry_trace.split("-").first
+    mytracelight_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
+    expect(mytracelight_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
+    incoming_trace_id = mytracelight_trace.split("-").first
 
     # The controller transaction continued that trace.
     expect(http_txn.dig("contexts", "trace", "trace_id")).to eq(incoming_trace_id)

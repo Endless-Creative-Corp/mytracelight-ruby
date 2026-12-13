@@ -1,10 +1,6 @@
 <p align="center">
-  <a href="https://sentry.io" target="_blank" align="center">
-    <picture>
-      <source srcset="https://sentry-brand.storage.googleapis.com/sentry-logo-white.png" media="(prefers-color-scheme: dark)" />
-      <source srcset="https://sentry-brand.storage.googleapis.com/sentry-wordmark-dark-280x84.png" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" />
-      <img src="https://sentry-brand.storage.googleapis.com/sentry-wordmark-dark-280x84.png" alt="Sentry" width="280">
-    </picture>
+  <a href="https://mytracelight.my.id" target="_blank" align="center">
+    <b>MyTraceLight</b>
   </a>
   <br />
 </p>
@@ -17,14 +13,14 @@ You can contribute to this project in the following ways:
 - File a [bug report] or [propose a feature]
 - Open a PR for bug fixes or implement requested features
 - Give feedback to opened issues/pull requests
-- Contribute documentation in the [sentry-doc repo]
+- Contribute documentation in the [mytracelight-doc repo]
 
 And if you have any questions, please feel free to reach out on [Discord].
 
 ## Develop This Project With Multi-root Workspaces
 
 If you use editors that support [VS Code-style multi-root workspaces](https://code.visualstudio.com/docs/editor/multi-root-workspaces),
-such as VS Code, Cursor...etc., opening the editor with `sentry-ruby.code-workspace` file will provide a better development experience.
+such as VS Code, Cursor...etc., opening the editor with `mytracelight-ruby.code-workspace` file will provide a better development experience.
 
 ## Working in a devcontainer
 
@@ -42,15 +38,15 @@ This file defines runtime settings for local e2e apps and devcontainer workflows
 
 - Install the dependencies of a specific gem by running `bundle` in it's subdirectory. I.e:
   ```bash
-  cd sentry-sidekiq
+  cd mytracelight-sidekiq
   bundle install
   ```
-- Install any additional dependencies. `sentry-sidekiq` assumes you have `redis` running.
+- Install any additional dependencies. `mytracelight-sidekiq` assumes you have `redis` running.
 - Use the `./bin/test` helper to run tests.
-  - In `sentry-rails`, you can use `RAILS_VERSION=version` to specify the Rails version to test against. Default is `8.0`
-  - In `sentry-sidekiq`, you can use `SIDEKIQ_VERSION=version` to specify what version of Sidekiq to install when you run `bundle install`. Default is `7.0`
+  - In `mytracelight-rails`, you can use `RAILS_VERSION=version` to specify the Rails version to test against. Default is `8.0`
+  - In `mytracelight-sidekiq`, you can use `SIDEKIQ_VERSION=version` to specify what version of Sidekiq to install when you run `bundle install`. Default is `7.0`
 - Use example apps under the `example` or `examples` folder to test the change. (Remember to change the DSN first)
-- To learn more about `sentry-ruby`'s structure, you can read the [Sentry SDK spec]
+- To learn more about `mytracelight-ruby`'s structure, you can read the [MyTraceLight SDK spec]
 
 ## Regenerating CI Lockfiles
 
@@ -66,8 +62,8 @@ Then regenerate locks:
 
 ```bash
 bin/relock                                   # every cell
-bin/relock --gem sentry-ruby                 # one gem
-bin/relock --cell sentry-ruby/gemfiles/ruby-3.2_rack-3_redis-5.gemfile  # one cell
+bin/relock --gem mytracelight-ruby                 # one gem
+bin/relock --cell mytracelight-ruby/gemfiles/ruby-3.2_rack-3_redis-5.gemfile  # one cell
 ```
 
 In CI, the `Update lockfiles` workflow runs `relock` on a weekly schedule and opens a PR with the refreshed pins.
@@ -89,7 +85,7 @@ On new linuxes with a very new `gcc`, you might need:
 CFLAGS="-std=gnu11" mise install ruby@2.7
 ```
 
-## Write Your Sentry Extension
+## Write Your MyTraceLight Extension
 
 Please read the [extension guideline] to learn more. Feel free to open an issue if you find anything missing.
 
@@ -107,7 +103,7 @@ Please read the [extension guideline] to learn more. Feel free to open an issue 
   - Sample code for the feature.
   - Expected changes on the SDK's behavior and/or on the reported events.
   - Some related screenshots.
-- Prepare a PR in the [sentry-doc repo] to update relevant content depending on the changes in the new release.
+- Prepare a PR in the [mytracelight-doc repo] to update relevant content depending on the changes in the new release.
 
 ### Major-version releases
 
@@ -118,12 +114,11 @@ In addition to all the steps listed above, you also need to:
   - Explain why upgrading is beneficial.
   - List all the breaking changes and help users make related changes in their apps.
 - Update gem READMEs.
-- May need to check related wizard files in the [sentry-doc repo].
+- May need to check related wizard files in the [mytracelight-doc repo].
 
 
-[bug report]: https://github.com/getsentry/sentry-ruby/issues/new?template=bug_report.md
-[propose a feature]: https://github.com/getsentry/sentry-ruby/issues/new?template=feature_request.md
-[extension guideline]: https://github.com/getsentry/sentry-ruby/blob/master/EXTENSION.md
-[Sentry SDK spec]: https://develop.sentry.dev/sdk/unified-api/
-[sentry-doc repo]: https://github.com/getsentry/sentry-docs
-[Discord]: https://discord.gg/sentry
+[bug report]: https://github.com/enrichoalkalas01/mytracelight-ruby/issues/new?template=bug_report.md
+[propose a feature]: https://github.com/enrichoalkalas01/mytracelight-ruby/issues/new?template=feature_request.md
+[extension guideline]: https://github.com/enrichoalkalas01/mytracelight-ruby/blob/main/EXTENSION.md
+[MyTraceLight SDK spec]: https://docs.mytracelight.my.id/develop/sdk/unified-api/
+[mytracelight-doc repo]: https://github.com/getsentry/sentry-docs

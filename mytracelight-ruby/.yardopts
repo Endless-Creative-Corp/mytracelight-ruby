@@ -1,0 +1,2 @@
+--exclude lib/mytracelight/utils/
+--exclude lib/mytracelight/core_ext

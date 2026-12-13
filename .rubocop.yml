@@ -15,7 +15,7 @@ Style/RedundantFreeze:
 
 AllCops:
   Exclude:
-    - "sentry-*/tmp/**/*"
-    - "sentry-*/examples/**/*"
-    - "sentry-*/spec/versioned/2.7/**/*"
+    - "mytracelight-*/tmp/**/*"
+    - "mytracelight-*/examples/**/*"
+    - "mytracelight-*/spec/versioned/2.7/**/*"
     - "**/gemfiles/**/*"

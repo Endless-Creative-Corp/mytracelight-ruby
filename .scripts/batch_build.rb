@@ -1,5 +1,5 @@
-INTEGRATIONS = %w(sentry-rails sentry-sidekiq sentry-delayed_job sentry-resque sentry-opentelemetry sentry-yabeda)
-GEMS = %w(sentry-ruby) + INTEGRATIONS
+INTEGRATIONS = %w(mytracelight-rails mytracelight-sidekiq mytracelight-delayed_job mytracelight-resque mytracelight-opentelemetry mytracelight-yabeda)
+GEMS = %w(mytracelight-ruby) + INTEGRATIONS
 
 success = GEMS.map do |gem_name|
   puts(`cd #{gem_name}; make build`)

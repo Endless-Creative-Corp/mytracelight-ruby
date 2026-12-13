@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+require "rake/clean"
+CLOBBER.include "pkg"
+
+require "bundler/gem_helper"
+Bundler::GemHelper.install_tasks(name: "mytracelight-ruby")
+
+require_relative "../lib/mytracelight/test/rake_tasks"
+
+ISOLATED_SPECS = "spec/isolated/**/*_spec.rb"
+
+MyTraceLight::Test::RakeTasks.define_spec_tasks(
+  isolated_specs_pattern: ISOLATED_SPECS,
+  spec_exclude_pattern: ISOLATED_SPECS
+)
+
+task default: [:spec, :"spec:isolated"]

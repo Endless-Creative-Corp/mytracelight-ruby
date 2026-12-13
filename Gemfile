@@ -7,7 +7,7 @@ group :e2e do
   gem "selenium-webdriver"
 end
 
-group :sentry do
-  gem "sentry-ruby", path: "sentry-ruby"
-  gem "sentry-rails", path: "sentry-rails"
+group :mytracelight do
+  gem "mytracelight-ruby", path: "mytracelight-ruby"
+  gem "mytracelight-rails", path: "mytracelight-rails"
 end

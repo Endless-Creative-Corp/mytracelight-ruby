@@ -14,10 +14,10 @@
 # green run here means the same as a green job there.
 #
 #   bin/test -l                                              # list every cell to choose from
-#   bin/test --gem sentry-rails                              # auto-pick the newest installed Ruby cell
-#   bin/test --gem <gem> spec/sentry/client_spec.rb          # forward args to rspec
-#   bin/test --cell sentry-ruby/gemfiles/ruby-3.3_rack-3_redis-4.gemfile
-#   bin/test --cell <cell> spec/sentry/client_spec.rb        # forward args to rspec
+#   bin/test --gem mytracelight-rails                              # auto-pick the newest installed Ruby cell
+#   bin/test --gem <gem> spec/mytracelight/client_spec.rb          # forward args to rspec
+#   bin/test --cell mytracelight-ruby/gemfiles/ruby-3.3_rack-3_redis-4.gemfile
+#   bin/test --cell <cell> spec/mytracelight/client_spec.rb        # forward args to rspec
 #   bin/test --cell <cell> -- --tag foo                      # everything after -- goes to rspec
 #   bin/test --cell <cell> --rake                            # run `bundle exec rake` like CI
 #

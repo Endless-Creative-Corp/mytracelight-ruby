@@ -4,10 +4,10 @@ node = "lts"
 java = "temurin-21"
 
 [env]
-SENTRY_E2E_RAILS_APP_PORT = "{{ env.SENTRY_E2E_RAILS_APP_PORT | default(value='4000') }}"
-SENTRY_E2E_SVELTE_APP_PORT = "{{ env.SENTRY_E2E_SVELTE_APP_PORT | default(value='4001') }}"
-SENTRY_E2E_RAILS_APP_URL = "{{ env.SENTRY_E2E_RAILS_APP_URL | default(value='http://localhost:4000') }}"
-SENTRY_E2E_SVELTE_APP_URL = "{{ env.SENTRY_E2E_SVELTE_APP_URL | default(value='http://localhost:4001') }}"
+MYTRACELIGHT_E2E_RAILS_APP_PORT = "{{ env.MYTRACELIGHT_E2E_RAILS_APP_PORT | default(value='4000') }}"
+MYTRACELIGHT_E2E_SVELTE_APP_PORT = "{{ env.MYTRACELIGHT_E2E_SVELTE_APP_PORT | default(value='4001') }}"
+MYTRACELIGHT_E2E_RAILS_APP_URL = "{{ env.MYTRACELIGHT_E2E_RAILS_APP_URL | default(value='http://localhost:4000') }}"
+MYTRACELIGHT_E2E_SVELTE_APP_URL = "{{ env.MYTRACELIGHT_E2E_SVELTE_APP_URL | default(value='http://localhost:4001') }}"
 
 [tasks.lint]
 description = "Lint the whole repo with rubocop"
@@ -50,7 +50,7 @@ pg_isready -q -h localhost -p 5432 && exit 0
 data_dir=/tmp/postgres-data
 [ -s "$data_dir/PG_VERSION" ] || initdb --auth=trust --username=postgres --encoding=UTF8 -D "$data_dir" >/dev/null
 pg_ctl -D "$data_dir" -l /tmp/postgres.log -o "-c listen_addresses=localhost -c port=5432 -k /tmp" -w start >/dev/null
-createdb -h localhost -U postgres sentry_test 2>/dev/null || true
+createdb -h localhost -U postgres mytracelight_test 2>/dev/null || true
 """
 
 [tasks."e2e:rails"]

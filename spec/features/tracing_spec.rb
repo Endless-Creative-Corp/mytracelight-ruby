@@ -107,7 +107,7 @@ RSpec.describe "Tracing", type: :e2e do
 
         expect(dsc["sampled"]).to eq("true")
         expect(dsc["environment"]).to eql("production")
-        expect(dsc["public_key"]).to eql(Sentry::DSN.new(ENV.fetch("SENTRY_DSN")).public_key)
+        expect(dsc["public_key"]).to eql(MyTraceLight::DSN.new(ENV.fetch("MYTRACELIGHT_DSN")).public_key)
       end
 
       transactions_with_headers = get_http_server_transactions_with_headers
@@ -117,9 +117,9 @@ RSpec.describe "Tracing", type: :e2e do
 
         expect(headers).not_to be_nil
 
-        sentry_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
-        expect(sentry_trace).not_to be_nil
-        expect(sentry_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
+        mytracelight_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
+        expect(mytracelight_trace).not_to be_nil
+        expect(mytracelight_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
 
         baggage = headers["Baggage"] || headers["baggage"]
         expect(baggage).not_to be_nil
@@ -171,9 +171,9 @@ RSpec.describe "Tracing", type: :e2e do
         headers = transaction.dig("request", "headers")
         expect(headers).not_to be_nil
 
-        sentry_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
-        expect(sentry_trace).not_to be_nil
-        expect(sentry_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
+        mytracelight_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
+        expect(mytracelight_trace).not_to be_nil
+        expect(mytracelight_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
 
         baggage = headers["Baggage"] || headers["baggage"]
         expect(baggage).not_to be_nil

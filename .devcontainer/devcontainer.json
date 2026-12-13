@@ -1,5 +1,5 @@
 {
-  "name": "sentry-ruby",
+  "name": "mytracelight-ruby",
   "build": {
     "dockerfile": "Dockerfile",
     "context": "..",
@@ -9,23 +9,23 @@
   },
   "runArgs": ["--init"],
   "mounts": [
-    "source=sentry-ruby-bundle,target=/home/sentry/bundle,type=volume"
+    "source=mytracelight-ruby-bundle,target=/home/mytracelight/bundle,type=volume"
   ],
   "forwardPorts": [4000, 4001, 6379, 5432],
   "containerEnv": {
-    "BUNDLE_PATH": "/home/sentry/bundle",
-    "SENTRY_DSN": "http://user:pass@sentry.localhost/project/42",
-    "SENTRY_DSN_JS": "",
-    "SENTRY_E2E_RAILS_APP_PORT": "4000",
-    "SENTRY_E2E_SVELTE_APP_PORT": "4001",
-    "SENTRY_E2E_RAILS_APP_URL": "http://localhost:4000",
-    "SENTRY_E2E_SVELTE_APP_URL": "http://localhost:4001",
-    "SENTRY_E2E_ACTIVE_JOB_ADAPTER": "async",
-    "SENTRY_E2E_BACKEND_GEM": "reporting",
+    "BUNDLE_PATH": "/home/mytracelight/bundle",
+    "MYTRACELIGHT_DSN": "http://user:pass@mytracelight.localhost/project/42",
+    "MYTRACELIGHT_DSN_JS": "",
+    "MYTRACELIGHT_E2E_RAILS_APP_PORT": "4000",
+    "MYTRACELIGHT_E2E_SVELTE_APP_PORT": "4001",
+    "MYTRACELIGHT_E2E_RAILS_APP_URL": "http://localhost:4000",
+    "MYTRACELIGHT_E2E_SVELTE_APP_URL": "http://localhost:4001",
+    "MYTRACELIGHT_E2E_ACTIVE_JOB_ADAPTER": "async",
+    "MYTRACELIGHT_E2E_BACKEND_GEM": "reporting",
     "REDIS_URL": "redis://localhost:6379",
-    "POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/sentry_test"
+    "POSTGRES_URL": "postgres://postgres:postgres@localhost:5432/mytracelight_test"
   },
-  "postCreateCommand": "mise trust /workspaces/sentry-ruby",
+  "postCreateCommand": "mise trust /workspaces/mytracelight-ruby",
   "postStartCommand": "mise run services:redis ::: services:postgres",
   "features": {
     "ghcr.io/devcontainers/features/git:latest": {
@@ -56,5 +56,5 @@
       "rubyLsp.formatter": "auto"
     }
   },
-  "remoteUser": "sentry"
+  "remoteUser": "mytracelight"
 }

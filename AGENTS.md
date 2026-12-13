@@ -11,15 +11,15 @@ mise --env ci install     # install the full CI matrix of Rubies (needed for bin
 ## Monorepo Structure
 | Gem | Path | Description |
 |-----|------|-------------|
-| `sentry-ruby` | `sentry-ruby/` | Core SDK — all other gems depend on this |
-| `sentry-rails` | `sentry-rails/` | Rails integration |
-| `sentry-sidekiq` | `sentry-sidekiq/` | Sidekiq integration |
-| `sentry-resque` | `sentry-resque/` | Resque integration |
-| `sentry-delayed_job` | `sentry-delayed_job/` | DelayedJob integration |
-| `sentry-opentelemetry` | `sentry-opentelemetry/` | OpenTelemetry integration |
-| `sentry-yabeda` | `sentry-yabeda/` | Yabeda integration |
+| `mytracelight-ruby` | `mytracelight-ruby/` | Core SDK — all other gems depend on this |
+| `mytracelight-rails` | `mytracelight-rails/` | Rails integration |
+| `mytracelight-sidekiq` | `mytracelight-sidekiq/` | Sidekiq integration |
+| `mytracelight-resque` | `mytracelight-resque/` | Resque integration |
+| `mytracelight-delayed_job` | `mytracelight-delayed_job/` | DelayedJob integration |
+| `mytracelight-opentelemetry` | `mytracelight-opentelemetry/` | OpenTelemetry integration |
+| `mytracelight-yabeda` | `mytracelight-yabeda/` | Yabeda integration |
 
-Shared test infrastructure lives in `lib/sentry/test/`. Root `Gemfile.dev` defines shared dev dependencies.
+Shared test infrastructure lives in `lib/mytracelight/test/`. Root `Gemfile.dev` defines shared dev dependencies.
 
 ## Testing
 Use `bin/test` (from the repo root) to run a gem's specs under a single CI test-matrix cell — the local mirror of one CI job. The Ruby must already be installed (`mise --env ci install`).
@@ -28,9 +28,9 @@ You can also invoke `bin/test` from any of the gem directories themselves which 
 | Task | Command |
 |------|---------|
 | List every cell to choose from | `bin/test -l` |
-| Run a gem (auto-picks newest installed Ruby cell) | `bin/test --gem sentry-rails` |
-| Run a single spec | `bin/test --gem sentry-ruby spec/sentry/client_spec.rb` |
-| Run a specific cell | `bin/test --cell sentry-ruby/gemfiles/ruby-3.3_rack-3_redis-4.gemfile` |
+| Run a gem (auto-picks newest installed Ruby cell) | `bin/test --gem mytracelight-rails` |
+| Run a single spec | `bin/test --gem mytracelight-ruby spec/mytracelight/client_spec.rb` |
+| Run a specific cell | `bin/test --cell mytracelight-ruby/gemfiles/ruby-3.3_rack-3_redis-4.gemfile` |
 | Forward args to rspec | `bin/test --cell <cell> -- --tag foo` |
 | Run full CI rake task | `bin/test --gem <gem> --rake` |
 
@@ -48,9 +48,9 @@ Linting runs through mise tasks from the repo root. Rubocop lives in its own
 
 ## Testing Conventions
 - Framework: **RSpec**
-- Spec files mirror source: `lib/sentry/client.rb` → `spec/sentry/client_spec.rb`
+- Spec files mirror source: `lib/mytracelight/client.rb` → `spec/mytracelight/client_spec.rb`
 - Isolated specs go in `spec/isolated/` (loaded in separate processes)
-- `sentry-rails` has `spec/versioned/` for Ruby-version-specific specs
+- `mytracelight-rails` has `spec/versioned/` for Ruby-version-specific specs
 - Environment variables control version matrices: `RAILS_VERSION`, `SIDEKIQ_VERSION`, `RACK_VERSION`, `REDIS_RB_VERSION`
 - Every behavioral change needs a spec. Bug fixes need a regression test.
 

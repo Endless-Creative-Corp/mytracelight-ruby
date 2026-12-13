@@ -4,15 +4,15 @@ require "bundler/setup"
 
 Bundler.require
 
-BACKEND_GEM = ENV.fetch("SENTRY_E2E_BACKEND_GEM", "reporting").to_s.downcase
+BACKEND_GEM = ENV.fetch("MYTRACELIGHT_E2E_BACKEND_GEM", "reporting").to_s.downcase
 unless %w[reporting opted_out not_installed].include?(BACKEND_GEM)
   raise "Unsupported backend gem mode: #{BACKEND_GEM}"
 end
 
 unless BACKEND_GEM == "not_installed"
-  require "sentry-sidekiq"
-  require "sentry-resque"
-  require "sentry-delayed_job"
+  require "mytracelight-sidekiq"
+  require "mytracelight-resque"
+  require "mytracelight-delayed_job"
 end
 
 ENV["RAILS_ENV"] = "development"
@@ -77,7 +77,7 @@ class RailsMiniApp < Rails::Application
     "solid_queue" => :solid_queue
   }.freeze
 
-  adapter_name = ENV.fetch("SENTRY_E2E_ACTIVE_JOB_ADAPTER", "async").to_s.downcase
+  adapter_name = ENV.fetch("MYTRACELIGHT_E2E_ACTIVE_JOB_ADAPTER", "async").to_s.downcase
   unless SUPPORTED_ACTIVE_JOB_ADAPTERS.key?(adapter_name)
     raise "Unsupported ActiveJob adapter: #{adapter_name}"
   end
@@ -93,31 +93,31 @@ class RailsMiniApp < Rails::Application
     end
   end
 
-  initializer :configure_sentry do
-    Sentry.init do |config|
-      config.dsn = ENV["SENTRY_DSN"]
+  initializer :configure_mytracelight do
+    MyTraceLight.init do |config|
+      config.dsn = ENV["MYTRACELIGHT_DSN"]
       config.breadcrumbs_logger = [:active_support_logger, :http_logger, :redis_logger]
       config.traces_sample_rate = 1.0
       config.send_default_pii = true
       config.sdk_logger.level = ::Logger::DEBUG
-      config.sdk_logger = Sentry::Logger.new($stdout)
+      config.sdk_logger = MyTraceLight::Logger.new($stdout)
       config.debug = true
       config.data_collection.stack_frame_variables = true
-      config.release = "sentry-ruby-rails-mini-#{Time.now.utc}"
-      config.transport.transport_class = Sentry::DebugTransport
-      config.sdk_debug_transport_log_file = debug_log_path.join("sentry_debug_events.log")
+      config.release = "mytracelight-ruby-rails-mini-#{Time.now.utc}"
+      config.transport.transport_class = MyTraceLight::DebugTransport
+      config.sdk_debug_transport_log_file = debug_log_path.join("mytracelight_debug_events.log")
       config.background_worker_threads = 0
       config.rails.skippable_job_adapters.clear if BACKEND_GEM == "opted_out"
 
-      config.structured_logging.logger_class = Sentry::DebugStructuredLogger
-      config.structured_logging.file_path = debug_log_path.join("sentry_e2e_tests.log")
+      config.structured_logging.logger_class = MyTraceLight::DebugStructuredLogger
+      config.structured_logging.file_path = debug_log_path.join("mytracelight_e2e_tests.log")
 
       config.rails.structured_logging.enabled = true
 
       config.rails.structured_logging.subscribers = {
-        active_record: Sentry::Rails::LogSubscribers::ActiveRecordSubscriber,
-        action_controller: Sentry::Rails::LogSubscribers::ActionControllerSubscriber,
-        active_job: Sentry::Rails::LogSubscribers::ActiveJobSubscriber
+        active_record: MyTraceLight::Rails::LogSubscribers::ActiveRecordSubscriber,
+        action_controller: MyTraceLight::Rails::LogSubscribers::ActionControllerSubscriber,
+        active_job: MyTraceLight::Rails::LogSubscribers::ActiveJobSubscriber
       }
     end
   end
@@ -240,27 +240,27 @@ class EventsController < ActionController::Base
   before_action :set_cors_headers
 
   def health
-    sentry_initialized = Sentry.initialized?
-    sentry_dsn = ENV["SENTRY_DSN"]
+    mytracelight_initialized = MyTraceLight.initialized?
+    mytracelight_dsn = ENV["MYTRACELIGHT_DSN"]
 
     render json: {
       status: "ok",
       timestamp: Time.now.utc.iso8601,
-      sentry_initialized: sentry_initialized,
-      sentry_dsn_configured: !sentry_dsn.nil? && !sentry_dsn.empty?,
-      sentry_dsn: sentry_dsn,
-      sentry_environment: sentry_initialized ? Sentry.configuration.environment : nil,
+      mytracelight_initialized: mytracelight_initialized,
+      mytracelight_dsn_configured: !mytracelight_dsn.nil? && !mytracelight_dsn.empty?,
+      mytracelight_dsn: mytracelight_dsn,
+      mytracelight_environment: mytracelight_initialized ? MyTraceLight.configuration.environment : nil,
       debug_info: {
-        sentry_loaded: defined?(Sentry),
-        configuration_present: Sentry.respond_to?(:configuration),
-        dsn_configured: Sentry.respond_to?(:configuration) && Sentry.configuration&.dsn.present?,
-        env_dsn_value: sentry_dsn
+        mytracelight_loaded: defined?(MyTraceLight),
+        configuration_present: MyTraceLight.respond_to?(:configuration),
+        dsn_configured: MyTraceLight.respond_to?(:configuration) && MyTraceLight.configuration&.dsn.present?,
+        env_dsn_value: mytracelight_dsn
       }
     }
   end
 
   def trace_headers
-    headers = Sentry.get_trace_propagation_headers || {}
+    headers = MyTraceLight.get_trace_propagation_headers || {}
     render json: { headers: headers }
   end
 
@@ -278,7 +278,7 @@ class PostsController < ActionController::Base
   def index
     posts = Post.all.to_a
 
-    Sentry.logger.info("Posts index accessed", posts_count: posts.length)
+    MyTraceLight.logger.info("Posts index accessed", posts_count: posts.length)
 
     render json: {
       posts: posts.map { |p| { id: p.id, title: p.title, content: p.content } }
@@ -288,7 +288,7 @@ class PostsController < ActionController::Base
   def create
     post = Post.create!(post_params)
 
-    Sentry.logger.info("Post created", post_id: post.id, title: post.title)
+    MyTraceLight.logger.info("Post created", post_id: post.id, title: post.title)
 
     render json: { post: { id: post.id, title: post.title, content: post.content } }, status: :created
   rescue ActiveRecord::RecordInvalid => e
@@ -336,7 +336,7 @@ class JobsController < ActionController::Base
 
     job = schedule_job(job_class, args)
 
-    Sentry.logger.info(
+    MyTraceLight.logger.info(
       "#{job_class.name} enqueued",
       job_id: job.job_id,
       job_class: job.class.name,
@@ -388,10 +388,10 @@ end
 RailsMiniApp.initialize!
 
 # The web process owns schema setup. The worker (worker.rb) boots the same
-# app in parallel and sets SENTRY_E2E_SKIP_DB_SETUP=true to skip this block,
+# app in parallel and sets MYTRACELIGHT_E2E_SKIP_DB_SETUP=true to skip this block,
 # avoiding a concurrent `force: true` drop/create race on the shared SQLite
 # file; it waits for these tables to appear before processing jobs.
-unless ENV["SENTRY_E2E_SKIP_DB_SETUP"] == "true"
+unless ENV["MYTRACELIGHT_E2E_SKIP_DB_SETUP"] == "true"
   # Backing store for the :solid_queue adapter. Loaded first (before :posts)
   # unconditionally, for the same reason as :delayed_jobs below: the schema
   # stays adapter-agnostic, and since the worker waits for :posts as its
@@ -468,6 +468,6 @@ if __FILE__ == $0
   require "rack"
   require "rack/handler/puma"
 
-  port = ENV.fetch("SENTRY_E2E_RAILS_APP_PORT", "4000").to_i
+  port = ENV.fetch("MYTRACELIGHT_E2E_RAILS_APP_PORT", "4000").to_i
   Rack::Handler::Puma.run(RailsMiniApp, Host: "0.0.0.0", Port: port)
 end

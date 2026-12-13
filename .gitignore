@@ -32,6 +32,6 @@ mise.toml
 
 vendor/gems
 
-sentry-yabeda/.DS_Store
-sentry-yabeda/.rspec_status
-sentry-yabeda/Gemfile-*.lock
+mytracelight-yabeda/.DS_Store
+mytracelight-yabeda/.rspec_status
+mytracelight-yabeda/Gemfile-*.lock

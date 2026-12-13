@@ -40,6 +40,6 @@ body:
       required: false
   - type: textarea
     attributes:
-      label: Sentry Config
+      label: MyTraceLight Config
     validations:
       required: false

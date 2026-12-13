@@ -2,9 +2,9 @@
 
 set -euo pipefail
 
-readonly WORKSPACE=/workspaces/sentry-ruby
+readonly WORKSPACE=/workspaces/mytracelight-ruby
 
-sudo chown -R sentry:sentry "$WORKSPACE"
+sudo chown -R mytracelight:mytracelight "$WORKSPACE"
 
 cd "$WORKSPACE"
 mise trust "$WORKSPACE" >/dev/null

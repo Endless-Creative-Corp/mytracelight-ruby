@@ -8,7 +8,7 @@
   async function triggerError() {
     loading = true;
     try {
-      const response = await fetch(`${SENTRY_E2E_RAILS_APP_URL}/error`, {
+      const response = await fetch(`${MYTRACELIGHT_E2E_RAILS_APP_URL}/error`, {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -31,7 +31,7 @@
   async function triggerJob() {
     jobLoading = true;
     try {
-      const response = await fetch(`${SENTRY_E2E_RAILS_APP_URL}/jobs/sample`, {
+      const response = await fetch(`${MYTRACELIGHT_E2E_RAILS_APP_URL}/jobs/sample`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

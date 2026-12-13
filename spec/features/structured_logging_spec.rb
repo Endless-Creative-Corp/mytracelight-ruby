@@ -5,7 +5,7 @@ RSpec.describe "Structured Logging", type: :e2e do
     response = make_request("/posts")
     expect(response.code).to eq("200")
 
-    logged_events = Sentry.logger.logged_events
+    logged_events = MyTraceLight.logger.logged_events
     expect(logged_events).not_to be_empty
 
     log_event = logged_events.first
@@ -20,7 +20,7 @@ RSpec.describe "Structured Logging", type: :e2e do
     response = make_request("/posts")
     expect(response.code).to eq("200")
 
-    logged_events = Sentry.logger.logged_events
+    logged_events = MyTraceLight.logger.logged_events
     expect(logged_events).not_to be_empty
 
     posts_log = logged_events.find { |log| log["message"] == "Posts index accessed" }
@@ -33,7 +33,7 @@ RSpec.describe "Structured Logging", type: :e2e do
     response = make_request("/posts")
     expect(response.code).to eq("200")
 
-    logged_events = Sentry.logger.logged_events
+    logged_events = MyTraceLight.logger.logged_events
     expect(logged_events).not_to be_empty
 
     log_event = logged_events.first

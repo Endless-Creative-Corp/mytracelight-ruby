@@ -24,11 +24,11 @@ export default defineConfig({
     }
   ],
   server: {
-    port: parseInt(process.env.SENTRY_E2E_SVELTE_APP_PORT),
+    port: parseInt(process.env.MYTRACELIGHT_E2E_SVELTE_APP_PORT),
     host: "0.0.0.0",
   },
   define: {
-    SENTRY_E2E_RAILS_APP_URL: JSON.stringify(process.env.SENTRY_E2E_RAILS_APP_URL)
+    MYTRACELIGHT_E2E_RAILS_APP_URL: JSON.stringify(process.env.MYTRACELIGHT_E2E_RAILS_APP_URL)
   },
-  envPrefix: ["SENTRY_"]
+  envPrefix: ["MYTRACELIGHT_"]
 })

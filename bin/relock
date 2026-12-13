@@ -24,9 +24,9 @@
 # missing.
 #
 #   bin/relock                         # refresh every cell, apps included
-#   bin/relock --gem sentry-ruby       # one gem
+#   bin/relock --gem mytracelight-ruby       # one gem
 #   bin/relock --app rails-mini        # one e2e app
-#   bin/relock --cell sentry-ruby/gemfiles/ruby-3.2_rack-3_redis-5.gemfile
+#   bin/relock --cell mytracelight-ruby/gemfiles/ruby-3.2_rack-3_redis-5.gemfile
 #   bin/relock --cell spec/apps/rails-mini/Gemfile
 #   bin/relock --force                 # delete each lock before resolving
 #   bin/relock -l                      # list every cell's lock path

@@ -2,7 +2,7 @@
 
 # Backing store for the :solid_queue adapter. Loaded from app.rb's schema
 # setup so the same SQLite file works regardless of which adapter the
-# worker uses. Mirrors sentry-rails' dummy app queue schema.
+# worker uses. Mirrors mytracelight-rails' dummy app queue schema.
 ActiveRecord::Schema[7.1].define(version: 1) do
   create_table "solid_queue_blocked_executions", force: :cascade do |t|
     t.bigint "job_id", null: false

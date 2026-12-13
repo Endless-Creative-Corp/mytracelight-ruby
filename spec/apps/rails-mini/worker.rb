@@ -3,20 +3,20 @@
 # Background worker entrypoint for the worker-based ActiveJob adapters
 # (:sidekiq, :resque, :delayed_job, :solid_queue). These adapters enqueue
 # onto an external broker (Redis / the DB) and rely on a separate process
-# to execute the job. The worker boots the same Rails + Sentry app as the
+# to execute the job. The worker boots the same Rails + MyTraceLight app as the
 # web process, so the job's consumer transaction is emitted into the
 # shared debug-transport log the e2e suite reads.
 #
 # :async and :inline run inside the web process and need no worker here.
 
-adapter = ENV.fetch("SENTRY_E2E_ACTIVE_JOB_ADAPTER", "async").to_s.downcase
+adapter = ENV.fetch("MYTRACELIGHT_E2E_ACTIVE_JOB_ADAPTER", "async").to_s.downcase
 
 # The web process owns schema setup; the worker must not recreate the tables
 # concurrently. Both processes share the same SQLite file.
-ENV["SENTRY_E2E_SKIP_DB_SETUP"] = "true"
+ENV["MYTRACELIGHT_E2E_SKIP_DB_SETUP"] = "true"
 
 # Sidekiq ships its own CLI that boots the app via -r; hand off to it
-# directly instead of double-booting Rails in this process. SENTRY_E2E_SKIP_DB_SETUP
+# directly instead of double-booting Rails in this process. MYTRACELIGHT_E2E_SKIP_DB_SETUP
 # is inherited by the exec'd process, so it skips schema setup too.
 if adapter == "sidekiq"
   exec("bundle", "exec", "sidekiq", "-r", "./app.rb", "-c", "2", "-q", "default")
@@ -34,7 +34,7 @@ end
 
 case adapter
 when "resque"
-  # Process every queue in-process (no fork) so the Sentry SDK state set
+  # Process every queue in-process (no fork) so the MyTraceLight SDK state set
   # up at boot stays intact while the job runs.
   queues = ENV.fetch("QUEUES", "*").split(",")
   ENV["FORK_PER_JOB"] ||= "false"
@@ -47,7 +47,7 @@ when "solid_queue"
   # scheduled -> ready executions) and a worker (claims ready executions
   # and runs the jobs). No config/queue.yml exists, so it falls back to
   # the built-in single-worker + single-dispatcher defaults over the "*"
-  # queues. The forked children inherit the Sentry SDK initialized when
+  # queues. The forked children inherit the MyTraceLight SDK initialized when
   # this process booted the app above, so their consumer transactions land
   # in the shared debug-transport log.
   SolidQueue::Supervisor.start

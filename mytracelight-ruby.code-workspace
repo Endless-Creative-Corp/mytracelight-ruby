@@ -1,0 +1,48 @@
+{
+  "folders": [
+    {
+      "name": "root",
+      "path": "."
+    },
+    {
+      "path": "mytracelight-ruby"
+    },
+    {
+      "path": "mytracelight-rails"
+    },
+    {
+      "path": "mytracelight-sidekiq"
+    },
+    {
+      "path": "mytracelight-delayed_job"
+    },
+    {
+      "path": "mytracelight-resque"
+    },
+    {
+      "path": "mytracelight-opentelemetry"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "mytracelight-delayed_job": true,
+      "mytracelight-rails": true,
+      "mytracelight-resque": true,
+      "mytracelight-ruby": true,
+      "mytracelight-sidekiq": true,
+      "mytracelight-opentelemetry": true
+    },
+    "editor.formatOnSaveMode": "file",
+    "editor.formatOnSave": true,
+    "rubyLsp.rubyVersionManager": {
+      "identifier": "auto"
+    },
+    "rubyLsp.formatter": "auto",
+    "testing.gutterEnabled": false
+  },
+  "extensions": {
+    "recommendations": [
+      "Shopify.ruby-lsp"
+    ]
+  }
+}

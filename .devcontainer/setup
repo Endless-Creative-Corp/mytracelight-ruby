@@ -10,12 +10,12 @@ class SetupScript
   WORKSPACE_FOLDERS = %w[
     .
     spec/apps/rails-mini
-    sentry-ruby
-    sentry-rails
-    sentry-sidekiq
-    sentry-delayed_job
-    sentry-resque
-    sentry-opentelemetry
+    mytracelight-ruby
+    mytracelight-rails
+    mytracelight-sidekiq
+    mytracelight-delayed_job
+    mytracelight-resque
+    mytracelight-opentelemetry
   ].freeze
 
   def initialize
@@ -25,7 +25,7 @@ class SetupScript
       only_npm: false,
       with_foreman: false
     }
-    @workspace_root = '/workspaces/sentry-ruby'
+    @workspace_root = '/workspaces/mytracelight-ruby'
   end
 
   def run(args)

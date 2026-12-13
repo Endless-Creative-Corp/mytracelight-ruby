@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Installs the sentry-ruby toolchain.
+# Installs the mytracelight-ruby toolchain.
 #
 set -euo pipefail
 
 RUBY_VERSION="${RUBYVERSION:-latest}"
-USERNAME="${_REMOTE_USER:-sentry}"
+USERNAME="${_REMOTE_USER:-mytracelight}"
 USER_HOME="${_REMOTE_USER_HOME:-/home/${USERNAME}}"
 
 echo "📦 Installing Chromium and ChromeDriver..."

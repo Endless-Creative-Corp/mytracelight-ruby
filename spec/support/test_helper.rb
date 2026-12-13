@@ -8,7 +8,7 @@ module Test
     module_function
 
     def rails_app_url
-      ENV.fetch("SENTRY_E2E_RAILS_APP_URL")
+      ENV.fetch("MYTRACELIGHT_E2E_RAILS_APP_URL")
     end
 
     def make_request(path)
@@ -28,11 +28,11 @@ module Test
     ACTIVE_JOB_REPORTING = { origin: "auto.queue.active_job", op: "queue.process" }.freeze
 
     def active_job_adapter
-      ENV.fetch("SENTRY_E2E_ACTIVE_JOB_ADAPTER", "async")
+      ENV.fetch("MYTRACELIGHT_E2E_ACTIVE_JOB_ADAPTER", "async")
     end
 
     def backend_gem
-      ENV.fetch("SENTRY_E2E_BACKEND_GEM", "reporting")
+      ENV.fetch("MYTRACELIGHT_E2E_BACKEND_GEM", "reporting")
     end
 
     def backend_gem_loaded?
@@ -134,23 +134,23 @@ module Test
     end
 
     def clear_logged_events
-      Sentry.get_current_client.transport.clear
+      MyTraceLight.get_current_client.transport.clear
     end
 
     def logged_envelopes
-      Sentry.get_current_client.transport.logged_envelopes
+      MyTraceLight.get_current_client.transport.logged_envelopes
     end
 
     def logged_structured_events
-      Sentry.logger.logged_events
+      MyTraceLight.logger.logged_events
     end
 
     # TODO: move this to a shared helper for all gems
     def perform_basic_setup
-      Sentry.init do |config|
+      MyTraceLight.init do |config|
         config.sdk_logger = Logger.new(nil)
-        config.dsn = Sentry::TestHelper::DUMMY_DSN
-        config.transport.transport_class = Sentry::DummyTransport
+        config.dsn = MyTraceLight::TestHelper::DUMMY_DSN
+        config.transport.transport_class = MyTraceLight::DummyTransport
         # so the events will be sent synchronously for testing
         config.background_worker_threads = 0
         yield(config) if block_given?
@@ -166,8 +166,8 @@ module Test
     end
 
     def clear_logs
-      Sentry.get_current_client.transport.clear
-      Sentry.logger.clear
+      MyTraceLight.get_current_client.transport.clear
+      MyTraceLight.logger.clear
     end
   end
 end

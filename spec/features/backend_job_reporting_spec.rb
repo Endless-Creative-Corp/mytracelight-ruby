@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-RSpec.describe "ActiveJob jobs on a queue backend with a Sentry integration", type: :e2e, if: Test::Helper.backend_gem_loaded? do
+RSpec.describe "ActiveJob jobs on a queue backend with a MyTraceLight integration", type: :e2e, if: Test::Helper.backend_gem_loaded? do
   it "reports the job's execution with the backend integration's origin" do
     response = post_request("/jobs/sample")
     expect(response.code).to eq("200")

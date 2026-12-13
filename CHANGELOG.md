@@ -1,3 +1,7 @@
+## Unreleased
+
+- Rebranded as MyTraceLight (based on upstream 7.3.0)
+
 ## 7.3.0
 
 ### New Features ✨

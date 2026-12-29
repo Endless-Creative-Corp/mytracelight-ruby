@@ -9,7 +9,7 @@ GIT
 PATH
   remote: ../../mytracelight-ruby
   specs:
-    mytracelight-ruby (7.2.0)
+    mytracelight-ruby (1.0.0)
       bigdecimal
       concurrent-ruby (~> 1.0, >= 1.0.2)
       logger
@@ -17,9 +17,9 @@ PATH
 PATH
   remote: ..
   specs:
-    mytracelight-opentelemetry (7.2.0)
+    mytracelight-opentelemetry (1.0.0)
       opentelemetry-sdk (~> 1.0)
-      mytracelight-ruby (~> 7.2.0)
+      mytracelight-ruby (~> 1.0.0)
 
 GEM
   remote: https://rubygems.org/

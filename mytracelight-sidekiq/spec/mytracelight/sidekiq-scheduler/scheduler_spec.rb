@@ -113,8 +113,8 @@ RSpec.describe MyTraceLight::SidekiqScheduler::Scheduler do
       expect(events[0].dynamic_sampling_context['trace_id']).not_to eq(events[1].dynamic_sampling_context['trace_id'])
 
       jobs = ::Sidekiq::Queue.new.map(&:item)
-      trace_ids = jobs.map { |job| job.dig('trace_propagation_headers', 'sentry-trace').split('-').first }
-      sample_rands = jobs.map { |job| job.dig('trace_propagation_headers', 'baggage')[/sentry-sample_rand=([^,]+)/, 1] }
+      trace_ids = jobs.map { |job| job.dig('trace_propagation_headers', 'mytracelight-trace').split('-').first }
+      sample_rands = jobs.map { |job| job.dig('trace_propagation_headers', 'baggage')[/mytracelight-sample_rand=([^,]+)/, 1] }
 
       expect(trace_ids).to match_array(events.map { |event| event.dynamic_sampling_context['trace_id'] })
       expect(sample_rands.uniq.size).to eq(2)

@@ -21,9 +21,3 @@ body:
         Add a blender to MyTraceLight.
     validations:
       required: false
-
-  - type: markdown
-    attributes:
-      value: |-
-        ## Thanks 🙏
-        Check our [triage docs](https://open.mytracelight.my.id/triage/) for what to expect next.

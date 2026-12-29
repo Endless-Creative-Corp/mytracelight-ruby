@@ -20,7 +20,7 @@ module MyTraceLight
         max_items: configuration.max_log_events || DEFAULT_MAX_EVENTS,
         max_items_before_drop: MAX_EVENTS_BEFORE_DROP,
         envelope_type: "log",
-        envelope_content_type: "application/vnd.sentry.items.log+json",
+        envelope_content_type: "application/vnd.mytracelight.items.log+json",
         before_send: :before_send_log
       )
     end

@@ -1,13 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: 📚 SDK Documentation
-    url: https://docs.mytracelight.my.id/platforms/ruby/
+    url: https://app.mytracelight.my.id/docs
     about: Check the SDK's documentation
-    
-  - name: 📚 SDK API Documentation
-    url: https://www.rubydoc.info/gems/mytracelight-ruby-core/MyTraceLight
-    about: Check the SDK's API documentation
-
-  - name: 💬 Community Discord
-    url: https://discord.gg/PXa5Apfe7K
-    about: Ping us on Discord if you have questions

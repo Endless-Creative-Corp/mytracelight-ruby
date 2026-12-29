@@ -232,7 +232,7 @@ class ErrorController < ActionController::Base
   def set_cors_headers
     response.headers['Access-Control-Allow-Origin'] = '*'
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, sentry-trace, baggage'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, mytracelight-trace, baggage'
   end
 end
 
@@ -269,7 +269,7 @@ class EventsController < ActionController::Base
   def set_cors_headers
     response.headers['Access-Control-Allow-Origin'] = '*'
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, sentry-trace, baggage'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, mytracelight-trace, baggage'
   end
 end
 
@@ -311,7 +311,7 @@ class PostsController < ActionController::Base
   def set_cors_headers
     response.headers['Access-Control-Allow-Origin'] = '*'
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, sentry-trace, baggage'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, mytracelight-trace, baggage'
   end
 end
 
@@ -381,7 +381,7 @@ class JobsController < ActionController::Base
   def set_cors_headers
     response.headers['Access-Control-Allow-Origin'] = '*'
     response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
-    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, sentry-trace, baggage'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization, mytracelight-trace, baggage'
   end
 end
 
@@ -458,7 +458,7 @@ RailsMiniApp.routes.draw do
     [200, {
       'Access-Control-Allow-Origin' => '*',
       'Access-Control-Allow-Methods' => 'GET, POST, PUT, DELETE, OPTIONS',
-      'Access-Control-Allow-Headers' => 'Content-Type, Authorization, sentry-trace, baggage',
+      'Access-Control-Allow-Headers' => 'Content-Type, Authorization, mytracelight-trace, baggage',
       'Content-Type' => 'application/json'
     }, ['{"status": "ok"}']]
   }, via: :options

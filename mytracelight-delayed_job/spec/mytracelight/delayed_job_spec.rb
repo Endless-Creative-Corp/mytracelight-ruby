@@ -557,7 +557,7 @@ RSpec.describe MyTraceLight::DelayedJob do
         payload_object = enqueued_job.payload_object
         expect(payload_object).to be_a(Delayed::PerformableMethod)
         expect(payload_object.args.last).to include(:mytracelight)
-        expect(payload_object.args.last[:mytracelight]["sentry-trace"]).to eq(parent_transaction.to_mytracelight_trace)
+        expect(payload_object.args.last[:mytracelight]["mytracelight-trace"]).to eq(parent_transaction.to_mytracelight_trace)
         expect(payload_object.args.last[:mytracelight]["baggage"]).to eq(parent_transaction.to_baggage)
       end
 

@@ -9,13 +9,12 @@
 
 You can contribute to this project in the following ways:
 
-- Try out the master branch and provide feedback
+- Try out the main branch and provide feedback
 - File a [bug report] or [propose a feature]
 - Open a PR for bug fixes or implement requested features
 - Give feedback to opened issues/pull requests
-- Contribute documentation in the [mytracelight-doc repo]
 
-And if you have any questions, please feel free to reach out on [Discord].
+If you have any questions, please open an issue.
 
 ## Develop This Project With Multi-root Workspaces
 
@@ -46,7 +45,6 @@ This file defines runtime settings for local e2e apps and devcontainer workflows
   - In `mytracelight-rails`, you can use `RAILS_VERSION=version` to specify the Rails version to test against. Default is `8.0`
   - In `mytracelight-sidekiq`, you can use `SIDEKIQ_VERSION=version` to specify what version of Sidekiq to install when you run `bundle install`. Default is `7.0`
 - Use example apps under the `example` or `examples` folder to test the change. (Remember to change the DSN first)
-- To learn more about `mytracelight-ruby`'s structure, you can read the [MyTraceLight SDK spec]
 
 ## Regenerating CI Lockfiles
 
@@ -94,7 +92,7 @@ Please read the [extension guideline] to learn more. Feel free to open an issue 
 ## Before the Release
 
 1. Run the example app(s) of the gem and make sure all the events are reported successfully.
-2. Update the changelog's latest `Unreleased` title with the target version.
+2. Add a section with the target version to the changelog.
 
 ### Minor-version releases
 
@@ -103,22 +101,14 @@ Please read the [extension guideline] to learn more. Feel free to open an issue 
   - Sample code for the feature.
   - Expected changes on the SDK's behavior and/or on the reported events.
   - Some related screenshots.
-- Prepare a PR in the [mytracelight-doc repo] to update relevant content depending on the changes in the new release.
 
 ### Major-version releases
 
 In addition to all the steps listed above, you also need to:
 
-- Write a migration guide to
-  - Outline the major changes done in this release.
-  - Explain why upgrading is beneficial.
-  - List all the breaking changes and help users make related changes in their apps.
+- List all the breaking changes in the changelog.
 - Update gem READMEs.
-- May need to check related wizard files in the [mytracelight-doc repo].
 
-
-[bug report]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/new?template=bug_report.md
-[propose a feature]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/new?template=feature_request.md
+[bug report]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/new?template=03-bug.yml
+[propose a feature]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/new?template=01-feature.yml
 [extension guideline]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/blob/main/EXTENSION.md
-[MyTraceLight SDK spec]: https://docs.mytracelight.my.id/develop/sdk/unified-api/
-[mytracelight-doc repo]: https://github.com/getsentry/sentry-docs

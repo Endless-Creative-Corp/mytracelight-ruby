@@ -39,7 +39,7 @@ RSpec.describe "Tracing", type: :e2e do
 
     transactions_with_headers = http_server_transactions.select { |transaction|
       headers = transaction.dig("request", "headers")
-      headers && (headers["Sentry-Trace"] || headers["sentry-trace"])
+      headers && (headers["Mytracelight-Trace"] || headers["mytracelight-trace"])
     }
     expect(transactions_with_headers).not_to be_empty
 
@@ -117,15 +117,15 @@ RSpec.describe "Tracing", type: :e2e do
 
         expect(headers).not_to be_nil
 
-        mytracelight_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
+        mytracelight_trace = headers["Mytracelight-Trace"] || headers["mytracelight-trace"]
         expect(mytracelight_trace).not_to be_nil
         expect(mytracelight_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
 
         baggage = headers["Baggage"] || headers["baggage"]
         expect(baggage).not_to be_nil
-        expect(baggage).to include("sentry-sample_rand=")
+        expect(baggage).to include("mytracelight-sample_rand=")
 
-        sample_rand_match = baggage.match(/sentry-sample_rand=([0-9.]+)/)
+        sample_rand_match = baggage.match(/mytracelight-sample_rand=([0-9.]+)/)
         expect(sample_rand_match).not_to be_nil
         sample_rand_value = sample_rand_match[1]
         expect_valid_sample_rand(sample_rand_value)
@@ -171,15 +171,15 @@ RSpec.describe "Tracing", type: :e2e do
         headers = transaction.dig("request", "headers")
         expect(headers).not_to be_nil
 
-        mytracelight_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
+        mytracelight_trace = headers["Mytracelight-Trace"] || headers["mytracelight-trace"]
         expect(mytracelight_trace).not_to be_nil
         expect(mytracelight_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
 
         baggage = headers["Baggage"] || headers["baggage"]
         expect(baggage).not_to be_nil
-        expect(baggage).to include("sentry-sample_rand=")
+        expect(baggage).to include("mytracelight-sample_rand=")
 
-        sample_rand_match = baggage.match(/sentry-sample_rand=([0-9.]+)/)
+        sample_rand_match = baggage.match(/mytracelight-sample_rand=([0-9.]+)/)
         expect(sample_rand_match).not_to be_nil
         sample_rand_value = sample_rand_match[1]
         expect_valid_sample_rand(sample_rand_value)
@@ -197,7 +197,7 @@ RSpec.describe "Tracing", type: :e2e do
       transaction_sample_rands = transactions_with_headers.map do |transaction|
         headers = transaction.dig("request", "headers")
         baggage = headers["Baggage"] || headers["baggage"]
-        sample_rand_match = baggage.match(/sentry-sample_rand=([0-9.]+)/)
+        sample_rand_match = baggage.match(/mytracelight-sample_rand=([0-9.]+)/)
         sample_rand_match[1] if sample_rand_match
       end.compact.uniq
 

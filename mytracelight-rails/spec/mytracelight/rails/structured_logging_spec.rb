@@ -38,7 +38,7 @@ RSpec.describe MyTraceLight::Rails::StructuredLogging, type: :request do
       expect(mytracelight_logs).not_to be_empty
 
       rails_log_events = mytracelight_logs.select { |log|
-        log.dig(:attributes, "sentry.origin", :value) == "auto.log.rails.log_subscriber"
+        log.dig(:attributes, "mytracelight.origin", :value) == "auto.log.rails.log_subscriber"
       }
 
       expect(rails_log_events).not_to be_empty

@@ -417,7 +417,7 @@ RSpec.describe "MyTraceLight + ActiveJob with a registered job extension", type:
 
   describe "trace headers" do
     let(:foreign_trace_id) { "a" * 32 }
-    let(:foreign_trace_headers) { { "sentry-trace" => "#{foreign_trace_id}-#{"b" * 16}-1" } }
+    let(:foreign_trace_headers) { { "mytracelight-trace" => "#{foreign_trace_id}-#{"b" * 16}-1" } }
 
     def register_extension_extracting(headers)
       register_extension do
@@ -428,7 +428,7 @@ RSpec.describe "MyTraceLight + ActiveJob with a registered job extension", type:
     it "lets the extension carry the trace headers in the serialized payload alongside _mytracelight" do
       register_extension do
         def inject_trace_headers(job:, payload:, headers:, **)
-          payload.merge("backend_trace" => headers["sentry-trace"])
+          payload.merge("backend_trace" => headers["mytracelight-trace"])
         end
       end
 
@@ -436,7 +436,7 @@ RSpec.describe "MyTraceLight + ActiveJob with a registered job extension", type:
 
       payload = last_enqueued_payload
       expect(payload["backend_trace"]).not_to be_nil
-      expect(payload["backend_trace"]).to eq(payload["_mytracelight"]["trace_propagation_headers"]["sentry-trace"])
+      expect(payload["backend_trace"]).to eq(payload["_mytracelight"]["trace_propagation_headers"]["mytracelight-trace"])
     end
 
     context "when the extension fails to inject the trace headers" do
@@ -458,7 +458,7 @@ RSpec.describe "MyTraceLight + ActiveJob with a registered job extension", type:
         within_parent_transaction { successful_job.perform_later }
 
         mytracelight_data = last_enqueued_payload["_mytracelight"]
-        expect(mytracelight_data["trace_propagation_headers"]).to include("sentry-trace")
+        expect(mytracelight_data["trace_propagation_headers"]).to include("mytracelight-trace")
         expect(mytracelight_data["user"]).to eq("id" => "web-user")
       end
 
@@ -473,7 +473,7 @@ RSpec.describe "MyTraceLight + ActiveJob with a registered job extension", type:
         within_parent_transaction { successful_job.perform_later }
 
         mytracelight_data = last_enqueued_payload["_mytracelight"]
-        expect(mytracelight_data["trace_propagation_headers"]).to include("sentry-trace")
+        expect(mytracelight_data["trace_propagation_headers"]).to include("mytracelight-trace")
         expect(mytracelight_data["user"]).to eq("id" => "web-user")
       end
     end

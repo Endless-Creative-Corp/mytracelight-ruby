@@ -10,7 +10,7 @@ module MyTraceLight
     UNLABELD_NAME = "<unlabeled transaction>"
     MESSAGE_PREFIX = "[Tracing]"
 
-    # https://docs.mytracelight.my.id/develop/sdk/event-payloads/transaction/#transaction-annotations
+    # Allowed values of the transaction's source annotation
     SOURCES = %i[custom url route view component task]
 
     include LoggingHelper

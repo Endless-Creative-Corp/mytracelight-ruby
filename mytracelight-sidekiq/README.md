@@ -9,18 +9,24 @@
 
 ---
 
-
 [![Gem Version](https://img.shields.io/gem/v/mytracelight-sidekiq.svg)](https://rubygems.org/gems/mytracelight-sidekiq)
 [![Gem](https://img.shields.io/gem/dt/mytracelight-sidekiq.svg)](https://rubygems.org/gems/mytracelight-sidekiq/)
 
-[Documentation](https://docs.mytracelight.my.id/platforms/ruby/guides/sidekiq/) | [Bug Tracker](https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues) | [Forum](https://forum.mytracelight.my.id/) | IRC: irc.freenode.net, #mytracelight
+[Documentation](https://app.mytracelight.my.id/docs) | [Bug Tracker](https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues)
 
-The official Ruby-language client and integration layer for the [MyTraceLight](https://github.com/getsentry/sentry) error reporting API.
-
+The official Ruby-language client and integration layer for the [MyTraceLight](https://mytracelight.my.id) error reporting API.
 
 ## Getting Started
 
 ### Install
+
+> The gems are not on RubyGems yet. Take them from GitHub:
+>
+> ```ruby
+> git "https://github.com/Endless-Creative-Corp/mytracelight-ruby.git", tag: "v1.0.0", glob: "*/*.gemspec" do
+>   gem "mytracelight-sidekiq"
+> end
+> ```
 
 ```ruby
 gem "mytracelight-ruby"
@@ -40,3 +46,5 @@ end
 ```
 
 Once opted in, `mytracelight-rails` reports those jobs under Sidekiq's transaction names and span origin, and `mytracelight-sidekiq` only reports errors raised before an ActiveJob job starts, such as a job class that can no longer be loaded. Sidekiq's own retry count is not recorded for those jobs, and `config.sidekiq.report_after_job_retries`, `config.sidekiq.report_only_dead_jobs` and the `attempt_threshold` job option only apply to the errors `mytracelight-sidekiq` reports. Plain Sidekiq jobs are not affected.
+
+Licensed under the MIT License. See LICENSE.txt for copyright notices.

@@ -82,10 +82,10 @@ RSpec.describe MyTraceLight::MetricEvent do
       hash = metric_event_scope_applied.to_h
       attributes = hash[:attributes]
 
-      expect(attributes["sentry.environment"]).to eq({ type: "string", value: "test" })
-      expect(attributes["sentry.release"]).to eq({ type: "string", value: "1.0.0" })
-      expect(attributes["sentry.sdk.name"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["name"] })
-      expect(attributes["sentry.sdk.version"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["version"] })
+      expect(attributes["mytracelight.environment"]).to eq({ type: "string", value: "test" })
+      expect(attributes["mytracelight.release"]).to eq({ type: "string", value: "1.0.0" })
+      expect(attributes["mytracelight.sdk.name"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["name"] })
+      expect(attributes["mytracelight.sdk.version"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["version"] })
       expect(attributes["server.address"]).to eq({ type: "string", value: "test-server" })
     end
 
@@ -194,7 +194,7 @@ RSpec.describe MyTraceLight::MetricEvent do
       hash = event.to_h
       attributes = hash[:attributes]
 
-      expect(attributes["sentry.environment"]).to eq({ type: "string", value: "test" })
+      expect(attributes["mytracelight.environment"]).to eq({ type: "string", value: "test" })
       expect(attributes["custom"]).to eq({ type: "string", value: "value" })
     end
 

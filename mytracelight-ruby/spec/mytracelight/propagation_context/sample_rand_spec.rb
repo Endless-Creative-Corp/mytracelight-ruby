@@ -33,8 +33,8 @@ RSpec.describe MyTraceLight::PropagationContext do
       context "with incoming trace" do
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-            "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.123456"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+            "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.123456"
           }
         end
 
@@ -49,8 +49,8 @@ RSpec.describe MyTraceLight::PropagationContext do
       context "with incoming trace but no sample_rand in baggage" do
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-            "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rate=0.5"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+            "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rate=0.5"
           }
         end
 
@@ -76,8 +76,8 @@ RSpec.describe MyTraceLight::PropagationContext do
       context "with incoming trace and parent_sampled=false" do
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-0",
-            "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rate=0.5"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-0",
+            "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rate=0.5"
           }
         end
 
@@ -117,7 +117,7 @@ RSpec.describe MyTraceLight::PropagationContext do
       context "with incoming trace but no baggage" do
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1"
           }
         end
 
@@ -147,8 +147,8 @@ RSpec.describe MyTraceLight::PropagationContext do
       context "with incoming baggage containing sample_rand" do
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-            "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.654321"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+            "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.654321"
           }
         end
 

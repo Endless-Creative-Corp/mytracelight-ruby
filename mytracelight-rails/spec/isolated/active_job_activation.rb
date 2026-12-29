@@ -5,7 +5,7 @@
 # . `<module:LoggerThreadSafeLevel>': uninitialized constant ActiveSupport::LoggerThreadSafeLevel::Logger (NameError)
 require "logger"
 
-# for https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/1249
+# ActiveJob must work when the SDK is loaded after the railties
 require "active_job/railtie"
 # Rails 7.2 added HealthCheckController, which requires ActionController
 require "action_controller/railtie"

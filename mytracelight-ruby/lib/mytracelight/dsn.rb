@@ -51,7 +51,7 @@ module MyTraceLight
     end
 
     def csp_report_uri
-      "#{server}/api/#{project_id}/security/?sentry_key=#{public_key}"
+      "#{server}/api/#{project_id}/security/?mytracelight_key=#{public_key}"
     end
 
     def envelope_endpoint
@@ -94,15 +94,15 @@ module MyTraceLight
       now = MyTraceLight.utc_now.to_i
 
       fields = {
-        "sentry_version" => PROTOCOL_VERSION,
-        "sentry_timestamp" => now,
-        "sentry_key" => @public_key
+        "mytracelight_version" => PROTOCOL_VERSION,
+        "mytracelight_timestamp" => now,
+        "mytracelight_key" => @public_key
       }
 
-      fields["sentry_client"] = client if client
-      fields["sentry_secret"] = @secret_key if @secret_key
+      fields["mytracelight_client"] = client if client
+      fields["mytracelight_secret"] = @secret_key if @secret_key
 
-      "Sentry " + fields.map { |key, value| "#{key}=#{value}" }.join(", ")
+      "MyTraceLight " + fields.map { |key, value| "#{key}=#{value}" }.join(", ")
     end
 
     private

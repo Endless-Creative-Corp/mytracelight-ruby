@@ -36,7 +36,7 @@ RSpec.describe MyTraceLight::Rails::LogSubscribers::ActionControllerSubscriber, 
         expect(log_event[:attributes][:method][:value]).to eq("GET")
         expect(log_event[:attributes][:path][:value]).to eq("/world")
         expect(log_event[:attributes][:format][:value]).to eq("\"html\"")
-        expect(log_event[:attributes]["sentry.origin"][:value]).to eq("auto.log.rails.log_subscriber")
+        expect(log_event[:attributes]["mytracelight.origin"][:value]).to eq("auto.log.rails.log_subscriber")
       end
 
       it "logs bad requests appropriately" do

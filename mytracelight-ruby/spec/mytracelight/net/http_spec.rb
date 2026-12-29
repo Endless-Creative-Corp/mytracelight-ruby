@@ -201,7 +201,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
       expect(response.code).to eq("200")
     end
 
-    it "adds sentry-trace header to the request header" do
+    it "adds mytracelight-trace header to the request header" do
       uri = URI("http://example.com/path")
       http = Net::HTTP.new(uri.host, uri.port)
       request = Net::HTTP::Get.new(uri.request_uri)
@@ -211,7 +211,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
 
       stub_normal_response do |request, _|
         request_span = transaction.span_recorder.spans.last
-        expect(request["sentry-trace"]).to eq(request_span.to_mytracelight_trace)
+        expect(request["mytracelight-trace"]).to eq(request_span.to_mytracelight_trace)
       end
 
       response = http.request(request)
@@ -235,13 +235,13 @@ RSpec.describe MyTraceLight::Net::HTTP do
       request_span = transaction.span_recorder.spans.last
       expect(request["baggage"]).to eq(request_span.to_baggage)
       expect(request["baggage"]).to eq(
-        "sentry-trace_id=#{transaction.trace_id},"\
-        "sentry-sample_rate=1.0,"\
-        "sentry-sample_rand=#{MyTraceLight::Utils::SampleRand.format(transaction.sample_rand)},"\
-        "sentry-sampled=true,"\
-        "sentry-environment=development,"\
-        "sentry-public_key=foobarbaz,"\
-        "sentry-org_id=447951"
+        "mytracelight-trace_id=#{transaction.trace_id},"\
+        "mytracelight-sample_rate=1.0,"\
+        "mytracelight-sample_rand=#{MyTraceLight::Utils::SampleRand.format(transaction.sample_rand)},"\
+        "mytracelight-sampled=true,"\
+        "mytracelight-environment=development,"\
+        "mytracelight-public_key=foobarbaz,"\
+        "mytracelight-org_id=447951"
       )
     end
 
@@ -254,13 +254,13 @@ RSpec.describe MyTraceLight::Net::HTTP do
 
       mytracelight_trace = "d298e6b033f84659928a2267c3879aaa-2a35b8e9a1b974f4-1"
       baggage = "other-vendor-value-1=foo;bar;baz, "\
-        "sentry-trace_id=d298e6b033f84659928a2267c3879aaa, "\
-        "sentry-public_key=49d0f7386ad645858ae85020e393bef3, "\
-        "sentry-sample_rate=0.01337, "\
-        "sentry-user_id=Am%C3%A9lie,  "\
+        "mytracelight-trace_id=d298e6b033f84659928a2267c3879aaa, "\
+        "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, "\
+        "mytracelight-sample_rate=0.01337, "\
+        "mytracelight-user_id=Am%C3%A9lie,  "\
         "other-vendor-value-2=foo;bar;"
 
-      transaction = MyTraceLight.continue_trace({ "sentry-trace" => mytracelight_trace, "baggage" => baggage })
+      transaction = MyTraceLight.continue_trace({ "mytracelight-trace" => mytracelight_trace, "baggage" => baggage })
       MyTraceLight.get_current_scope.set_span(transaction)
 
       response = http.request(request)
@@ -269,10 +269,10 @@ RSpec.describe MyTraceLight::Net::HTTP do
       request_span = transaction.span_recorder.spans.last
       expect(request["baggage"]).to eq(request_span.to_baggage)
       expect(request["baggage"]).to eq(
-        "sentry-trace_id=d298e6b033f84659928a2267c3879aaa,"\
-        "sentry-public_key=49d0f7386ad645858ae85020e393bef3,"\
-        "sentry-sample_rate=0.01337,"\
-        "sentry-user_id=Am%C3%A9lie"
+        "mytracelight-trace_id=d298e6b033f84659928a2267c3879aaa,"\
+        "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3,"\
+        "mytracelight-sample_rate=0.01337,"\
+        "mytracelight-user_id=Am%C3%A9lie"
       )
     end
 
@@ -320,7 +320,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
         MyTraceLight.configuration.propagate_traces = false
       end
 
-      it "doesn't add the sentry-trace header to outgoing requests" do
+      it "doesn't add the mytracelight-trace header to outgoing requests" do
         stub_normal_response
 
         uri = URI("http://example.com/path")
@@ -333,7 +333,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
         response = http.request(request)
 
         expect(response.code).to eq("200")
-        expect(request.key?("sentry-trace")).to eq(false)
+        expect(request.key?("mytracelight-trace")).to eq(false)
       end
 
       it "doesn't add the baggage header to outgoing requests" do
@@ -345,13 +345,13 @@ RSpec.describe MyTraceLight::Net::HTTP do
 
         mytracelight_trace = "d298e6b033f84659928a2267c3879aaa-2a35b8e9a1b974f4-1"
         baggage = "other-vendor-value-1=foo;bar;baz, "\
-          "sentry-trace_id=d298e6b033f84659928a2267c3879aaa, "\
-          "sentry-public_key=49d0f7386ad645858ae85020e393bef3, "\
-          "sentry-sample_rate=0.01337, "\
-          "sentry-user_id=Am%C3%A9lie,  "\
+          "mytracelight-trace_id=d298e6b033f84659928a2267c3879aaa, "\
+          "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, "\
+          "mytracelight-sample_rate=0.01337, "\
+          "mytracelight-user_id=Am%C3%A9lie,  "\
           "other-vendor-value-2=foo;bar;"
 
-        transaction = MyTraceLight.continue_trace({ "sentry-trace" => mytracelight_trace, "baggage" => baggage })
+        transaction = MyTraceLight.continue_trace({ "mytracelight-trace" => mytracelight_trace, "baggage" => baggage })
         MyTraceLight.get_current_scope.set_span(transaction)
 
         response = http.request(request)
@@ -378,7 +378,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
 
         http.request(request)
 
-        expect(request.key?("sentry-trace")).to eq(false)
+        expect(request.key?("mytracelight-trace")).to eq(false)
         expect(request.key?("baggage")).to eq(false)
       end
 
@@ -394,7 +394,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
 
         http.request(request)
 
-        expect(request.key?("sentry-trace")).to eq(false)
+        expect(request.key?("mytracelight-trace")).to eq(false)
         expect(request.key?("baggage")).to eq(false)
       end
 
@@ -410,7 +410,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
 
         http.request(request)
 
-        expect(request.key?("sentry-trace")).to eq(true)
+        expect(request.key?("mytracelight-trace")).to eq(true)
         expect(request.key?("baggage")).to eq(true)
       end
 
@@ -426,7 +426,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
 
         http.request(request)
 
-        expect(request.key?("sentry-trace")).to eq(true)
+        expect(request.key?("mytracelight-trace")).to eq(true)
         expect(request.key?("baggage")).to eq(true)
       end
     end
@@ -538,7 +538,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
       perform_basic_setup
     end
 
-    it "adds sentry-trace and baggage headers for tracing without performance" do
+    it "adds mytracelight-trace and baggage headers for tracing without performance" do
       stub_normal_response
 
       uri = URI("http://example.com/path")
@@ -546,7 +546,7 @@ RSpec.describe MyTraceLight::Net::HTTP do
       request = Net::HTTP::Get.new(uri.request_uri)
       response = http.request(request)
 
-      expect(request["sentry-trace"]).to eq(MyTraceLight.get_traceparent)
+      expect(request["mytracelight-trace"]).to eq(MyTraceLight.get_traceparent)
       expect(request["baggage"]).to eq(MyTraceLight.get_baggage)
       expect(response.code).to eq("200")
     end

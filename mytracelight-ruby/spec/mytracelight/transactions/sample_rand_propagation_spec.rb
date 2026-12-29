@@ -10,8 +10,8 @@ RSpec.describe "Transactions and sample rand propagation" do
   describe "sample_rand propagation" do
     it "uses value from the baggage" do
       env = {
-        "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-        "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.123456"
+        "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+        "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.123456"
       }
 
       transaction = MyTraceLight.continue_trace(env, name: "backend_request", op: "http.server")
@@ -25,8 +25,8 @@ RSpec.describe "Transactions and sample rand propagation" do
 
     it "generates deterministic value from trace id if there's no value in the baggage" do
       env = {
-        "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-        "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700"
+        "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+        "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700"
       }
 
       transaction = MyTraceLight.continue_trace(env, name: "backend_request", op: "http.server")
@@ -51,8 +51,8 @@ RSpec.describe "Transactions and sample rand propagation" do
       MyTraceLight.configuration.traces_sample_rate = test_case[:sample_rate]
 
       env = {
-        "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-",
-        "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=#{test_case[:sample_rand]}"
+        "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-",
+        "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=#{test_case[:sample_rand]}"
       }
 
       transaction = MyTraceLight.continue_trace(env, name: "test")
@@ -64,8 +64,8 @@ RSpec.describe "Transactions and sample rand propagation" do
 
     it "ensures baggage propagation includes correct sample_rand" do
       env = {
-        "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-        "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.654321"
+        "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+        "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.654321"
       }
 
       transaction = MyTraceLight.continue_trace(env, name: "backend_request")
@@ -77,13 +77,13 @@ RSpec.describe "Transactions and sample rand propagation" do
 
       headers = MyTraceLight.get_trace_propagation_headers
 
-      expect(headers["baggage"]).to include("sentry-sample_rand=0.654321")
+      expect(headers["baggage"]).to include("mytracelight-sample_rand=0.654321")
     end
 
     it "handles edge cases and invalid sample_rand values" do
       env = {
-        "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-        "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=1.5"
+        "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+        "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=1.5"
       }
 
       transaction = MyTraceLight.continue_trace(env, name: "test")
@@ -105,8 +105,8 @@ RSpec.describe "Transactions and sample rand propagation" do
 
       requests.each do |request|
         env = {
-          "HTTP_SENTRY_TRACE" => "#{request[:trace_id]}-7c51afd529da4a2a-1",
-          "HTTP_BAGGAGE" => "sentry-trace_id=#{request[:trace_id]},sentry-sample_rand=#{request[:sample_rand]}"
+          "HTTP_MYTRACELIGHT_TRACE" => "#{request[:trace_id]}-7c51afd529da4a2a-1",
+          "HTTP_BAGGAGE" => "mytracelight-trace_id=#{request[:trace_id]},mytracelight-sample_rand=#{request[:sample_rand]}"
         }
 
         transaction = MyTraceLight.continue_trace(env, name: "test")

@@ -6,7 +6,6 @@ require "mytracelight/utils/uuid"
 module MyTraceLight
   class Span
     # We will try to be consistent with OpenTelemetry on this front going forward.
-    # https://docs.mytracelight.my.id/develop/sdk/performance/span-data-conventions/
     module DataConventions
       URL = "url"
       HTTP_STATUS_CODE = "http.response.status_code"

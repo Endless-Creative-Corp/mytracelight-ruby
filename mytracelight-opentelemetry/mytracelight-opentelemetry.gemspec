@@ -16,12 +16,12 @@ Gem::Specification.new do |spec|
   spec.files = `git ls-files`.split("\n").grep_v(/^(spec|benchmarks|examples|gemfiles|test-matrix\.json|\.rubocop\.yml)/)
 
   github_root_uri = 'https://github.com/Endless-Creative-Corp/mytracelight-ruby'
-  spec.homepage = "#{github_root_uri}/tree/#{spec.version}/#{spec.name}"
+  spec.homepage = "#{github_root_uri}/tree/v#{spec.version}/#{spec.name}"
 
   spec.metadata = {
     "homepage_uri" => spec.homepage,
     "source_code_uri" => spec.homepage,
-    "changelog_uri" => "#{github_root_uri}/blob/#{spec.version}/CHANGELOG.md",
+    "changelog_uri" => "#{github_root_uri}/blob/v#{spec.version}/CHANGELOG.md",
     "bug_tracker_uri" => "#{github_root_uri}/issues",
     "documentation_uri" => "https://www.rubydoc.info/gems/#{spec.name}/#{spec.version}"
   }
@@ -30,6 +30,6 @@ Gem::Specification.new do |spec|
   spec.executables   = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "mytracelight-ruby", "~> 7.3.0"
+  spec.add_dependency "mytracelight-ruby", "~> 1.0.0"
   spec.add_dependency "opentelemetry-sdk", "~> 1.0"
 end

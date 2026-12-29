@@ -9,7 +9,7 @@ module MyTraceLight
     USER_AGENT = "mytracelight-ruby/#{MyTraceLight::VERSION}"
     CLIENT_REPORT_INTERVAL = 30
 
-    # https://docs.mytracelight.my.id/develop/sdk/client-reports/#envelope-item-payload
+    # Discard reasons accepted in a client report item
     CLIENT_REPORT_REASONS = [
       :ratelimit_backoff,
       :queue_overflow,
@@ -137,7 +137,7 @@ module MyTraceLight
           {
             type: "log",
             item_count: 1,
-            content_type: "application/vnd.sentry.items.log+json"
+            content_type: "application/vnd.mytracelight.items.log+json"
           },
           { items: [event_payload] }
         )

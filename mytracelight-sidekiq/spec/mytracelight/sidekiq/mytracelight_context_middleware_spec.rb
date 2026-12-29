@@ -71,7 +71,7 @@ RSpec.describe MyTraceLight::Sidekiq::MyTraceLightContextServerMiddleware do
     perform_basic_setup
     trace_id = "a" * 32
 
-    execute_worker(processor, SadWorker, trace_propagation_headers: { "sentry-trace" => "#{trace_id}-#{"b" * 16}-1" })
+    execute_worker(processor, SadWorker, trace_propagation_headers: { "mytracelight-trace" => "#{trace_id}-#{"b" * 16}-1" })
 
     expect(transport.events.last.contexts.dig(:trace, :trace_id)).to eq(trace_id)
   end
@@ -234,7 +234,7 @@ RSpec.describe MyTraceLight::Sidekiq::MyTraceLightContextServerMiddleware do
       let(:parent_transaction) { MyTraceLight.start_transaction(op: "sidekiq") }
 
       it "starts the transaction from it" do
-        trace_propagation_headers = { "sentry-trace" => parent_transaction.to_mytracelight_trace }
+        trace_propagation_headers = { "mytracelight-trace" => parent_transaction.to_mytracelight_trace }
         execute_worker(processor, HappyWorker, trace_propagation_headers: trace_propagation_headers)
 
         expect(transport.events.count).to eq(1)
@@ -334,7 +334,7 @@ RSpec.describe MyTraceLight::Sidekiq::MyTraceLightContextClientMiddleware do
 
       expect(queue.size).to be(1)
       headers = queue.first["trace_propagation_headers"]
-      expect(headers["sentry-trace"]).to eq(transaction.to_mytracelight_trace)
+      expect(headers["mytracelight-trace"]).to eq(transaction.to_mytracelight_trace)
       expect(headers["baggage"]).to eq(transaction.to_baggage)
     end
 
@@ -349,11 +349,11 @@ RSpec.describe MyTraceLight::Sidekiq::MyTraceLightContextClientMiddleware do
       q = queue.to_a
       expect(q.size).to be(2)
       first_headers = q[0]["trace_propagation_headers"]
-      expect(first_headers["sentry-trace"]).to eq(transaction.to_mytracelight_trace)
+      expect(first_headers["mytracelight-trace"]).to eq(transaction.to_mytracelight_trace)
       expect(first_headers["baggage"]).to eq(transaction.to_baggage)
 
       second_headers = q[1]["trace_propagation_headers"]
-      expect(second_headers["sentry-trace"]).to eq(transaction.to_mytracelight_trace)
+      expect(second_headers["mytracelight-trace"]).to eq(transaction.to_mytracelight_trace)
       expect(second_headers["baggage"]).to eq(transaction.to_baggage)
     end
 

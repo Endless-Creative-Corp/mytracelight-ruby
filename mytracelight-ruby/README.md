@@ -4,7 +4,6 @@
   </a>
 </p>
 
-
 MyTraceLight SDK for Ruby
 ===========
 
@@ -12,11 +11,17 @@ MyTraceLight SDK for Ruby
 
 We test from Ruby 2.4 to Ruby 4.0 at the latest patchlevel/teeny version. We also support JRuby 9.0.
 
-If you use self-hosted MyTraceLight, please also make sure its version is above `20.6.0`.
-
 ## Getting Started
 
 ### Install
+
+> The gems are not on RubyGems yet. Take them from GitHub:
+>
+> ```ruby
+> git "https://github.com/Endless-Creative-Corp/mytracelight-ruby.git", tag: "v1.0.0", glob: "*/*.gemspec" do
+>   gem "mytracelight-ruby"
+> end
+> ```
 
 ```ruby
 gem "mytracelight-ruby"
@@ -44,11 +49,11 @@ MyTraceLight.init do |config|
 end
 ```
 
-To learn more about available configuration options, please visit the [official documentation](https://docs.mytracelight.my.id/platforms/ruby/configuration/options/).
+To learn more about available configuration options, please visit the [official documentation](https://app.mytracelight.my.id/docs).
 
 ### Performance Monitoring
 
-You can activate [performance monitoring](https://docs.mytracelight.my.id/platforms/ruby/performance) by enabling traces sampling:
+You can activate [performance monitoring](https://app.mytracelight.my.id/docs) by enabling traces sampling:
 
 ```ruby
 MyTraceLight.init do |config|
@@ -59,42 +64,32 @@ MyTraceLight.init do |config|
 end
 ```
 
-To learn more about sampling transactions, please visit the [official documentation](https://docs.mytracelight.my.id/platforms/ruby/configuration/sampling/#configuring-the-transaction-sample-rate).
-
-### [Migration Guide](https://docs.mytracelight.my.id/platforms/ruby/migration/)
+To learn more about sampling transactions, please visit the [official documentation](https://app.mytracelight.my.id/docs).
 
 ### Integrations
 
-- [Rack](https://docs.mytracelight.my.id/platforms/ruby/guides/rack/)
-- [Rails](https://docs.mytracelight.my.id/platforms/ruby/guides/rails/)
-- [Sidekiq](https://docs.mytracelight.my.id/platforms/ruby/guides/sidekiq/)
-- [DelayedJob](https://docs.mytracelight.my.id/platforms/ruby/guides/delayed_job/)
-- [Resque](https://docs.mytracelight.my.id/platforms/ruby/guides/resque/)
-- [OpenTelemetry](https://docs.mytracelight.my.id/platforms/ruby/performance/instrumentation/opentelemetry/)
-- [Yabeda](https://docs.mytracelight.my.id/platforms/ruby/guides/yabeda/)
+- Rack: included in `mytracelight-ruby`
+- Rails: `mytracelight-rails`
+- Sidekiq: `mytracelight-sidekiq`
+- DelayedJob: `mytracelight-delayed_job`
+- Resque: `mytracelight-resque`
+- OpenTelemetry: `mytracelight-opentelemetry`
+- Yabeda: `mytracelight-yabeda`
 
-### Enriching Events
+### Distributed tracing
 
-- [Add more data to the current scope](https://docs.mytracelight.my.id/platforms/ruby/guides/rack/enriching-events/scopes/)
-- [Add custom breadcrumbs](https://docs.mytracelight.my.id/platforms/ruby/guides/rack/enriching-events/breadcrumbs/)
-- [Add contextual data](https://docs.mytracelight.my.id/platforms/ruby/guides/rack/enriching-events/context/)
-- [Add tags](https://docs.mytracelight.my.id/platforms/ruby/guides/rack/enriching-events/tags/)
+Outgoing requests carry the `mytracelight-trace` and `baggage` headers. A trace continues across services when both sides use a MyTraceLight SDK.
 
 ## Resources
 
-* [![Ruby docs](https://img.shields.io/badge/documentation-mytracelight.io-green.svg?label=ruby%20docs)](https://docs.mytracelight.my.id/platforms/ruby/)
-* [![Forum](https://img.shields.io/badge/forum-mytracelight-green.svg)](https://forum.mytracelight.my.id/c/sdks)
-* [![Stack Overflow](https://img.shields.io/badge/stack%20overflow-mytracelight-green.svg)](https://stackoverflow.com/questions/tagged/mytracelight)
+- [Documentation](https://app.mytracelight.my.id/docs)
+- [Bug Tracker](https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues)
 
 ## Contributing to the SDK
 
 Please make sure to read the [CONTRIBUTING.md](https://github.com/Endless-Creative-Corp/mytracelight-ruby/blob/main/CONTRIBUTING.md) before making a pull request.
 
-Thanks to everyone who has contributed to this project so far.
-
-<a href="https://github.com/Endless-Creative-Corp/mytracelight-ruby/graphs/contributors">
-  <img src="https://contributors-img.web.app/image?repo=Endless-Creative-Corp/mytracelight-ruby" />
-</a>
-
 > [!WARNING]
 > Example and sample code in mytracelight-rails/examples and mytracelight-rails/spec/dummy is unmaintained. Sample code may contain security vulnerabilities, should never be used in production, and exists only for illustrative purposes.
+
+Licensed under the MIT License. See LICENSE.txt for copyright notices.

@@ -3,8 +3,8 @@
 require "graphql/tracing/monitor_trace"
 
 module MyTraceLight
-  # Adapted from graphql-ruby's GraphQL::Tracing::SentryTrace (MIT, Copyright 2015 Robert Mosolgo),
-  # which is hardwired to the global `Sentry` constant and therefore cannot report to MyTraceLight.
+  # Adapted from the vendor-specific trace modules of graphql-ruby (MIT, Copyright 2015 Robert Mosolgo),
+  # which are hardwired to the constants of other SDKs and therefore cannot report to MyTraceLight.
   GraphQLTrace = ::GraphQL::Tracing::MonitorTrace.create_module("mytracelight")
 
   module GraphQLTrace

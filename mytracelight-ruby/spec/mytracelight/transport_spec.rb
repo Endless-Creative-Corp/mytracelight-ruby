@@ -230,7 +230,7 @@ RSpec.describe MyTraceLight::Transport do
       let(:log_envelope) do
         envelope = MyTraceLight::Envelope.new
         envelope.add_item(
-          { type: "log", item_count: log_events.size, content_type: "application/vnd.sentry.items.log+json" },
+          { type: "log", item_count: log_events.size, content_type: "application/vnd.mytracelight.items.log+json" },
           { items: log_events.map(&:to_h) }
         )
         envelope
@@ -239,7 +239,7 @@ RSpec.describe MyTraceLight::Transport do
       let(:metric_envelope) do
         envelope = MyTraceLight::Envelope.new
         envelope.add_item(
-          { type: "trace_metric", item_count: metric_events.size, content_type: "application/vnd.sentry.items.trace-metric+json" },
+          { type: "trace_metric", item_count: metric_events.size, content_type: "application/vnd.mytracelight.items.trace-metric+json" },
           { items: metric_events.map(&:to_h) }
         )
         envelope
@@ -313,7 +313,7 @@ RSpec.describe MyTraceLight::Transport do
           {
             type: "log",
             item_count: log_events.size,
-            content_type: "application/vnd.sentry.items.log+json"
+            content_type: "application/vnd.mytracelight.items.log+json"
           },
           { items: log_events.map(&:to_h) }
         )
@@ -333,7 +333,7 @@ RSpec.describe MyTraceLight::Transport do
         expect(item_header_parsed).to eq({
           "type" => "log",
           "item_count" => 5,
-          "content_type" => "application/vnd.sentry.items.log+json"
+          "content_type" => "application/vnd.mytracelight.items.log+json"
         })
 
         item_payload_parsed = JSON.parse(item_payload)
@@ -346,8 +346,8 @@ RSpec.describe MyTraceLight::Transport do
         expect(log_event["timestamp"]).to be_a(Float)
 
         expect(log_event["attributes"]).to include(
-          "sentry.message.template" => { "value" => "User %s has logged in!", "type" => "string" },
-          "sentry.message.parameter.0" => { "value" => "John", "type" => "string" },
+          "mytracelight.message.template" => { "value" => "User %s has logged in!", "type" => "string" },
+          "mytracelight.message.parameter.0" => { "value" => "John", "type" => "string" },
         )
       end
     end
@@ -617,11 +617,11 @@ RSpec.describe MyTraceLight::Transport do
             trace_id: "5b8efff798038103d269b633813fc60c",
             timestamp: 1544719860.0,
             attributes: {
-              "sentry.message.template" => "User %s has logged in!",
-              "sentry.message.parameter.0" => "John",
-              "sentry.environment" => "production",
-              "sentry.release" => "1.0.0",
-              "sentry.trace.parent_span_id" => "b0e6f15b45c36b12"
+              "mytracelight.message.template" => "User %s has logged in!",
+              "mytracelight.message.parameter.0" => "John",
+              "mytracelight.environment" => "production",
+              "mytracelight.release" => "1.0.0",
+              "mytracelight.trace.parent_span_id" => "b0e6f15b45c36b12"
             }
           )
         end
@@ -635,7 +635,7 @@ RSpec.describe MyTraceLight::Transport do
           {
             type: "log",
             item_count: log_events.size,
-            content_type: "application/vnd.sentry.items.log+json"
+            content_type: "application/vnd.mytracelight.items.log+json"
           },
           { items: log_events.map(&:to_h) }
         )

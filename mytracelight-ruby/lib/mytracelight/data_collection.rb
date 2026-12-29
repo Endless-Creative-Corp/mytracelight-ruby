@@ -6,7 +6,6 @@ module MyTraceLight
   class DataCollection
     # Configuration for the categories of data collected by the SDK.
     # Replacement for send_default_pii.
-    # Spec: https://docs.mytracelight.my.id/develop/sdk/foundations/client/data-collection/
     #
     # @example Configure data collection
     #   MyTraceLight.init do |config|

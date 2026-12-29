@@ -40,7 +40,7 @@ RSpec.describe MyTraceLight::StdLibLogger, order: :defined do
 
           expect(log_event[:level]).to eql(level)
           expect(log_event[:body]).to eql("Hello World")
-          expect(log_event[:attributes]["sentry.origin"][:value]).to eq("auto.log.ruby.std_logger")
+          expect(log_event[:attributes]["mytracelight.origin"][:value]).to eq("auto.log.ruby.std_logger")
         end
       end
     end

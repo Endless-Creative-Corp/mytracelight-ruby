@@ -5,8 +5,7 @@ module MyTraceLight
   # It provides methods for logging messages at different severity levels and
   # sending them to MyTraceLight with structured data.
   #
-  # This class follows the MyTraceLight Logs Protocol as defined in:
-  # https://docs.mytracelight.my.id/develop/sdk/telemetry/logs/
+  # This class follows the MyTraceLight Logs Protocol.
   #
   # @example Basic usage
   #   MyTraceLight.logger.info("User logged in", user_id: 123)
@@ -28,10 +27,9 @@ module MyTraceLight
   #   # Using hash parameters and extra attributes
   #   MyTraceLight.logger.info("User %{name} logged in", name: "Jane Doe", user_id: 312)
   #
-  # @see https://docs.mytracelight.my.id/develop/sdk/telemetry/logs/ MyTraceLight SDK Telemetry Logs Protocol
+  # @see https://app.mytracelight.my.id/docs MyTraceLight documentation
   class StructuredLogger
     # Severity number mapping for log levels according to the MyTraceLight Logs Protocol
-    # @see https://docs.mytracelight.my.id/develop/sdk/telemetry/logs/#log-severity-number
     LEVELS = {
       trace: 1,
       debug: 5,

@@ -10,8 +10,7 @@ module MyTraceLight
     # Regex to detect lowercase chars — match? is allocation-free (no MatchData/String)
     LOWERCASE_PATTERN = /[a-z]/.freeze
 
-    # See MyTraceLight server default limits at
-    # https://github.com/getsentry/sentry/blob/master/src/sentry/conf/server.py
+    # Matches the default limit of the MyTraceLight server
     MAX_BODY_LIMIT = 4096 * 4
 
     # @return [String]

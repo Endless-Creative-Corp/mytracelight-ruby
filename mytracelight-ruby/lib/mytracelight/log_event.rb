@@ -4,8 +4,6 @@ require "mytracelight/utils/telemetry_attributes"
 
 module MyTraceLight
   # Event type that represents a log entry with its attributes
-  #
-  # @see https://docs.mytracelight.my.id/develop/sdk/telemetry/logs/#log-envelope-item-payload
   class LogEvent
     include MyTraceLight::Utils::TelemetryAttributes
 
@@ -13,7 +11,7 @@ module MyTraceLight
 
     DEFAULT_PARAMETERS = [].freeze
 
-    PARAMETER_PREFIX = "sentry.message.parameter"
+    PARAMETER_PREFIX = "mytracelight.message.parameter"
 
     LEVELS = %i[trace debug info warn error fatal].freeze
 
@@ -63,8 +61,8 @@ module MyTraceLight
     end
 
     def populate_mytracelight_attributes!
-      @attributes["sentry.origin"] ||= @origin if @origin
-      @attributes["sentry.message.template"] ||= template if has_parameters?
+      @attributes["mytracelight.origin"] ||= @origin if @origin
+      @attributes["mytracelight.message.template"] ||= template if has_parameters?
     end
 
     def parameters

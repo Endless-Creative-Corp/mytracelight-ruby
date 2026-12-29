@@ -5,8 +5,8 @@ module MyTraceLight
     class Propagator
       FIELDS = [MYTRACELIGHT_TRACE_HEADER_NAME, BAGGAGE_HEADER_NAME].freeze
 
-      MYTRACELIGHT_TRACE_KEY = ::OpenTelemetry::Context.create_key("sentry-trace")
-      MYTRACELIGHT_BAGGAGE_KEY = ::OpenTelemetry::Context.create_key("sentry-baggage")
+      MYTRACELIGHT_TRACE_KEY = ::OpenTelemetry::Context.create_key("mytracelight-trace")
+      MYTRACELIGHT_BAGGAGE_KEY = ::OpenTelemetry::Context.create_key("mytracelight-baggage")
 
       def inject(
         carrier,
@@ -54,7 +54,7 @@ module MyTraceLight
           if baggage_header && !baggage_header.empty?
             Baggage.from_incoming_header(baggage_header)
           else
-            # If there's an incoming sentry-trace but no incoming baggage header,
+            # If there's an incoming mytracelight-trace but no incoming baggage header,
             # for instance in traces coming from older SDKs,
             # baggage will be empty and frozen and won't be populated as head SDK.
             Baggage.new({})

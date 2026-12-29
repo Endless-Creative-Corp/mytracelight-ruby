@@ -59,7 +59,7 @@ RSpec.describe MyTraceLight::OpenTelemetry::OTLPSetup do
           expected_endpoint = "#{dsn.server}#{dsn.otlp_traces_endpoint}"
 
           expect(::OpenTelemetry::Exporter::OTLP::Exporter).to receive(:new)
-            .with(endpoint: expected_endpoint, headers: hash_including("X-Sentry-Auth"))
+            .with(endpoint: expected_endpoint, headers: hash_including("X-MyTraceLight-Auth"))
             .and_call_original
 
           described_class.setup(MyTraceLight.configuration)

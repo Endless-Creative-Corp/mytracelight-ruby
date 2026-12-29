@@ -208,11 +208,11 @@ RSpec.describe "MyTraceLight Metrics" do
       metric = mytracelight_metrics.first
       attributes = metric[:attributes]
 
-      expect(attributes["sentry.environment"]).to eq({ type: "string", value: "test" })
-      expect(attributes["sentry.release"]).to eq({ type: "string", value: "test-release" })
+      expect(attributes["mytracelight.environment"]).to eq({ type: "string", value: "test" })
+      expect(attributes["mytracelight.release"]).to eq({ type: "string", value: "test-release" })
       expect(attributes["server.address"]).to eq({ type: "string", value: "my-server" })
-      expect(attributes["sentry.sdk.name"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["name"] })
-      expect(attributes["sentry.sdk.version"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["version"] })
+      expect(attributes["mytracelight.sdk.name"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["name"] })
+      expect(attributes["mytracelight.sdk.version"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["version"] })
     end
 
     it "batches multiple metrics into a single envelope" do
@@ -245,10 +245,10 @@ RSpec.describe "MyTraceLight Metrics" do
 
         MyTraceLight.get_current_client.flush
 
-        expect(mytracelight_metrics.first[:attributes]["sentry.sdk.name"]).to eq(
+        expect(mytracelight_metrics.first[:attributes]["mytracelight.sdk.name"]).to eq(
           { type: "string", value: "mytracelight.ruby.test" }
         )
-        expect(mytracelight_metrics.first[:attributes]["sentry.sdk.version"]).to eq(
+        expect(mytracelight_metrics.first[:attributes]["mytracelight.sdk.version"]).to eq(
           { type: "string", value: "1.2.3" }
         )
       end
@@ -260,7 +260,7 @@ RSpec.describe "MyTraceLight Metrics" do
         MyTraceLight.get_current_client.flush
 
         expect(mytracelight_envelopes.count).to eq(1)
-        sdk_names = mytracelight_metrics.map { |metric| metric[:attributes]["sentry.sdk.name"][:value] }
+        sdk_names = mytracelight_metrics.map { |metric| metric[:attributes]["mytracelight.sdk.name"][:value] }
         expect(sdk_names).to contain_exactly("mytracelight.ruby", "mytracelight.ruby.test")
       end
     end
@@ -288,7 +288,7 @@ RSpec.describe "MyTraceLight Metrics" do
         # Verify envelope item headers
         expect(item.headers[:type]).to eq("trace_metric")
         expect(item.headers[:item_count]).to eq(2)
-        expect(item.headers[:content_type]).to eq("application/vnd.sentry.items.trace-metric+json")
+        expect(item.headers[:content_type]).to eq("application/vnd.mytracelight.items.trace-metric+json")
       end
 
       it "includes correct payload structure" do

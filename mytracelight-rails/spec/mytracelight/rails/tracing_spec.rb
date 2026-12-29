@@ -407,7 +407,7 @@ RSpec.describe MyTraceLight::Rails::Tracing, type: :request do
       expect(first_span[:description]).to eq("PostsController#show")
     end
 
-    context "with sentry-trace and baggage headers" do
+    context "with mytracelight-trace and baggage headers" do
       let(:external_transaction) do
         MyTraceLight::Transaction.new(
           op: "pageload",
@@ -419,17 +419,17 @@ RSpec.describe MyTraceLight::Rails::Tracing, type: :request do
 
       let(:baggage) do
         "other-vendor-value-1=foo;bar;baz, "\
-          "sentry-trace_id=771a43a4192642f0b136d5159a501700, "\
-          "sentry-public_key=49d0f7386ad645858ae85020e393bef3, "\
-          "sentry-sample_rate=0.01337, "\
-          "sentry-user_id=Am%C3%A9lie,  "\
+          "mytracelight-trace_id=771a43a4192642f0b136d5159a501700, "\
+          "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, "\
+          "mytracelight-sample_rate=0.01337, "\
+          "mytracelight-user_id=Am%C3%A9lie,  "\
           "other-vendor-value-2=foo;bar;"
       end
 
       it "inherits trace info from the transaction" do
         p = Post.create!
 
-        headers = { "sentry-trace" => external_transaction.to_mytracelight_trace, baggage: baggage }
+        headers = { "mytracelight-trace" => external_transaction.to_mytracelight_trace, baggage: baggage }
         get "/posts/#{p.id}", headers: headers
 
         transaction = transport.events.last

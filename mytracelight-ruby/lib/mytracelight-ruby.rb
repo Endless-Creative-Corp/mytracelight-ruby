@@ -51,7 +51,7 @@ module MyTraceLight
 
   LOGGER_PROGNAME = "mytracelight"
 
-  MYTRACELIGHT_TRACE_HEADER_NAME = "sentry-trace"
+  MYTRACELIGHT_TRACE_HEADER_NAME = "mytracelight-trace"
 
   BAGGAGE_HEADER_NAME = "baggage"
 
@@ -339,7 +339,7 @@ module MyTraceLight
     end
 
     # Returns an uri for security policy reporting that's generated from the given DSN
-    # (To learn more about security policy reporting: https://docs.mytracelight.my.id/product/security-policy-reporting/)
+    # (To learn more about security policy reporting: https://app.mytracelight.my.id/docs)
     #
     # It returns nil if
     # - The SDK is not initialized yet.
@@ -543,7 +543,7 @@ module MyTraceLight
     # @example Direct usage (prefer using MyTraceLight.logger instead)
     #   MyTraceLight.capture_log("User logged in", level: :info, user_id: 123)
     #
-    # @see https://docs.mytracelight.my.id/develop/sdk/telemetry/logs/ MyTraceLight SDK Telemetry Logs Protocol
+    # @see https://app.mytracelight.my.id/docs MyTraceLight documentation
     # @return [LogEvent, nil] The created log event or nil if MyTraceLight is not initialized
     def capture_log(message, **options)
       return unless initialized?
@@ -609,7 +609,7 @@ module MyTraceLight
       Scope.add_global_event_processor(&block)
     end
 
-    # Returns the traceparent (sentry-trace) header for distributed tracing.
+    # Returns the traceparent (mytracelight-trace) header for distributed tracing.
     # Can be either from the currently active span or the propagation context.
     #
     # @return [String, nil]
@@ -627,7 +627,7 @@ module MyTraceLight
       get_current_hub.get_baggage
     end
 
-    # Returns the a Hash containing sentry-trace and baggage.
+    # Returns the a Hash containing mytracelight-trace and baggage.
     # Can be either from the currently active span or the propagation context.
     #
     # @return [Hash, nil]
@@ -636,7 +636,7 @@ module MyTraceLight
       get_current_hub.get_trace_propagation_headers
     end
 
-    # Returns the a Hash containing sentry-trace and baggage.
+    # Returns the a Hash containing mytracelight-trace and baggage.
     # Can be either from the currently active span or the propagation context.
     #
     # @return [String]
@@ -663,7 +663,7 @@ module MyTraceLight
     #     error_code: "PAYMENT_FAILED"
     #   )
     #
-    # @see https://docs.mytracelight.my.id/develop/sdk/telemetry/logs/ MyTraceLight SDK Telemetry Logs Protocol
+    # @see https://app.mytracelight.my.id/docs MyTraceLight documentation
     #
     # @return [StructuredLogger] The structured logger instance
     def logger

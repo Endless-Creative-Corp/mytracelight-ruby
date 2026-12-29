@@ -42,8 +42,8 @@ RSpec.describe MyTraceLight::LogEvent do
 
     it "accepts attributes" do
       attributes = {
-        "sentry.message.template" => "User %s has logged in!",
-        "sentry.message.parameter.0" => "John"
+        "mytracelight.message.template" => "User %s has logged in!",
+        "mytracelight.message.parameter.0" => "John"
       }
 
       event = described_class.new(
@@ -71,9 +71,9 @@ RSpec.describe MyTraceLight::LogEvent do
       expect(hash[:body]).to eq("Hello John, today is Monday")
 
       attributes = hash[:attributes]
-      expect(attributes["sentry.message.template"]).to eq({ value: "Hello %{name}, today is %{day}", type: "string" })
-      expect(attributes["sentry.message.parameter.name"]).to eq({ value: "John", type: "string" })
-      expect(attributes["sentry.message.parameter.day"]).to eq({ value: "Monday", type: "string" })
+      expect(attributes["mytracelight.message.template"]).to eq({ value: "Hello %{name}, today is %{day}", type: "string" })
+      expect(attributes["mytracelight.message.parameter.name"]).to eq({ value: "John", type: "string" })
+      expect(attributes["mytracelight.message.parameter.day"]).to eq({ value: "Monday", type: "string" })
     end
 
     it "includes all required fields" do
@@ -86,8 +86,8 @@ RSpec.describe MyTraceLight::LogEvent do
       attributes = hash[:attributes]
 
       expect(attributes).to be_a(Hash)
-      expect(attributes["sentry.sdk.name"]).to eq({ value: "mytracelight.ruby", type: "string" })
-      expect(attributes["sentry.sdk.version"]).to eq({ value: MyTraceLight::VERSION, type: "string" })
+      expect(attributes["mytracelight.sdk.name"]).to eq({ value: "mytracelight.ruby", type: "string" })
+      expect(attributes["mytracelight.sdk.version"]).to eq({ value: MyTraceLight::VERSION, type: "string" })
     end
 
     it "doesn't set message.template when the body is not a template" do
@@ -98,7 +98,7 @@ RSpec.describe MyTraceLight::LogEvent do
 
       hash = event.to_h
 
-      expect(hash[:attributes]).not_to have_key("sentry.message.template")
+      expect(hash[:attributes]).not_to have_key("mytracelight.message.template")
     end
 
     it "doesn't set message.template when template has no parameters" do
@@ -109,14 +109,14 @@ RSpec.describe MyTraceLight::LogEvent do
 
       hash = event.to_h
 
-      expect(hash[:attributes]).not_to have_key("sentry.message.template")
-      expect(hash[:attributes]).not_to have_key("sentry.message.parameter.name")
-      expect(hash[:attributes]).not_to have_key("sentry.message.parameter.day")
+      expect(hash[:attributes]).not_to have_key("mytracelight.message.template")
+      expect(hash[:attributes]).not_to have_key("mytracelight.message.parameter.name")
+      expect(hash[:attributes]).not_to have_key("mytracelight.message.parameter.day")
     end
 
     it "sets message.template only when parameters are present" do
       attributes = {
-        "sentry.message.parameter.0" => "John"
+        "mytracelight.message.parameter.0" => "John"
       }
 
       event = described_class.new(
@@ -127,9 +127,9 @@ RSpec.describe MyTraceLight::LogEvent do
 
       hash = event.to_h
 
-      expect(hash[:attributes]).to have_key("sentry.message.template")
-      expect(hash[:attributes]["sentry.message.template"]).to eq({ value: "User %s has logged in!", type: "string" })
-      expect(hash[:attributes]["sentry.message.parameter.0"]).to eq({ value: "John", type: "string" })
+      expect(hash[:attributes]).to have_key("mytracelight.message.template")
+      expect(hash[:attributes]["mytracelight.message.template"]).to eq({ value: "User %s has logged in!", type: "string" })
+      expect(hash[:attributes]["mytracelight.message.parameter.0"]).to eq({ value: "John", type: "string" })
     end
 
     it "serializes different attribute types correctly" do
@@ -165,7 +165,7 @@ RSpec.describe MyTraceLight::LogEvent do
       expect(hash[:attributes]["user.email"]).to eq({ value: "john@example.com", type: "string" })
     end
 
-    it "includes sentry.origin attribute when origin is set" do
+    it "includes mytracelight.origin attribute when origin is set" do
       event = described_class.new(
         level: :info,
         body: "Database query executed",
@@ -174,10 +174,10 @@ RSpec.describe MyTraceLight::LogEvent do
 
       hash = event.to_h
 
-      expect(hash[:attributes]["sentry.origin"]).to eq({ value: "auto.db.rails", type: "string" })
+      expect(hash[:attributes]["mytracelight.origin"]).to eq({ value: "auto.db.rails", type: "string" })
     end
 
-    it "does not include sentry.origin attribute when origin is nil" do
+    it "does not include mytracelight.origin attribute when origin is nil" do
       event = described_class.new(
         level: :info,
         body: "Manual log message"
@@ -185,7 +185,7 @@ RSpec.describe MyTraceLight::LogEvent do
 
       hash = event.to_h
 
-      expect(hash[:attributes]).not_to have_key("sentry.origin")
+      expect(hash[:attributes]).not_to have_key("mytracelight.origin")
     end
   end
 end

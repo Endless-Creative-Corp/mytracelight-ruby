@@ -158,17 +158,17 @@ RSpec.describe MyTraceLight::Configuration do
       end
 
       it "returns the uri" do
-        expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?sentry_key=12345")
+        expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?mytracelight_key=12345")
       end
 
       it "adds mytracelight_release param when there's release information" do
         subject.release = "test-release"
-        expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?sentry_key=12345&mytracelight_release=test-release")
+        expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?mytracelight_key=12345&mytracelight_release=test-release")
       end
 
       it "adds mytracelight_environment param when there's environment information" do
         subject.environment = "test-environment"
-        expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?sentry_key=12345&mytracelight_environment=test-environment")
+        expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?mytracelight_key=12345&mytracelight_environment=test-environment")
       end
     end
   end

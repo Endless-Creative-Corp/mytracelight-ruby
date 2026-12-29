@@ -539,10 +539,10 @@ RSpec.describe MyTraceLight::Scope do
         hash = telemetry_event.to_h
         attributes = hash[:attributes]
 
-        expect(attributes["sentry.environment"]).to eq({ type: "string", value: "test" })
-        expect(attributes["sentry.release"]).to eq({ type: "string", value: "1.2.3" })
-        expect(attributes["sentry.sdk.name"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["name"] })
-        expect(attributes["sentry.sdk.version"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["version"] })
+        expect(attributes["mytracelight.environment"]).to eq({ type: "string", value: "test" })
+        expect(attributes["mytracelight.release"]).to eq({ type: "string", value: "1.2.3" })
+        expect(attributes["mytracelight.sdk.name"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["name"] })
+        expect(attributes["mytracelight.sdk.version"]).to eq({ type: "string", value: MyTraceLight.sdk_meta["version"] })
         expect(attributes["server.address"]).to eq({ type: "string", value: "my-server" })
       end
     end

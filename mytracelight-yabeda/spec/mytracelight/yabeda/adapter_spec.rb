@@ -214,7 +214,7 @@ RSpec.describe MyTraceLight::Yabeda::Adapter do
       metric = envelope.items.first.payload[:items].first
 
       expect(envelope.headers.keys).to contain_exactly(:sent_at)
-      expect(metric[:attributes]["sentry.sdk.name"]).to eq(
+      expect(metric[:attributes]["mytracelight.sdk.name"]).to eq(
         { type: "string", value: "mytracelight.ruby.yabeda" }
       )
     end

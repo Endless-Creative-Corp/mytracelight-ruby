@@ -225,7 +225,7 @@ RSpec.describe MyTraceLight::HTTPTransport do
 
     it "compresses data by default" do
       mytracelight_stub_request(fake_response) do |request|
-        expect(request["Content-Type"]).to eq("application/x-sentry-envelope")
+        expect(request["Content-Type"]).to eq("application/x-mytracelight-envelope")
         expect(request["Content-Encoding"]).to eq("gzip")
 
         envelope = Zlib.gunzip(request.body)
@@ -238,7 +238,7 @@ RSpec.describe MyTraceLight::HTTPTransport do
 
     it "doesn't compress small event" do
       mytracelight_stub_request(fake_response) do |request|
-        expect(request["Content-Type"]).to eq("application/x-sentry-envelope")
+        expect(request["Content-Type"]).to eq("application/x-mytracelight-envelope")
         expect(request["Content-Encoding"]).to eq("")
 
         envelope = request.body
@@ -255,7 +255,7 @@ RSpec.describe MyTraceLight::HTTPTransport do
       configuration.transport.encoding = "json"
 
       mytracelight_stub_request(fake_response) do |request|
-        expect(request["Content-Type"]).to eq("application/x-sentry-envelope")
+        expect(request["Content-Type"]).to eq("application/x-mytracelight-envelope")
         expect(request["Content-Encoding"]).to eq("")
 
         envelope = request.body
@@ -386,7 +386,7 @@ RSpec.describe MyTraceLight::HTTPTransport do
 
     context "receive error responses with headers" do
       let(:error_response) do
-        build_fake_response("500", headers: { 'x-sentry-error' => 'error_in_header' })
+        build_fake_response("500", headers: { 'x-mytracelight-error' => 'error_in_header' })
       end
 
       it "raises an error with header" do
@@ -404,8 +404,8 @@ RSpec.describe MyTraceLight::HTTPTransport do
 
     it "generates an auth header" do
       expect(subject.send(:generate_auth_header)).to eq(
-        "Sentry sentry_version=7, sentry_timestamp=#{fake_time.to_i}, " \
-        "sentry_key=12345, sentry_client=mytracelight-ruby/#{MyTraceLight::VERSION}, sentry_secret=67890"
+        "MyTraceLight mytracelight_version=7, mytracelight_timestamp=#{fake_time.to_i}, " \
+        "mytracelight_key=12345, mytracelight_client=mytracelight-ruby/#{MyTraceLight::VERSION}, mytracelight_secret=67890"
       )
     end
 
@@ -413,8 +413,8 @@ RSpec.describe MyTraceLight::HTTPTransport do
       configuration.server = "https://66260460f09b5940498e24bb7ce093a0@mytracelight.my.id/42"
 
       expect(subject.send(:generate_auth_header)).to eq(
-        "Sentry sentry_version=7, sentry_timestamp=#{fake_time.to_i}, " \
-        "sentry_key=66260460f09b5940498e24bb7ce093a0, sentry_client=mytracelight-ruby/#{MyTraceLight::VERSION}"
+        "MyTraceLight mytracelight_version=7, mytracelight_timestamp=#{fake_time.to_i}, " \
+        "mytracelight_key=66260460f09b5940498e24bb7ce093a0, mytracelight_client=mytracelight-ruby/#{MyTraceLight::VERSION}"
       )
     end
   end

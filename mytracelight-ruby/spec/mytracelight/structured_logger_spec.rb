@@ -34,9 +34,9 @@ RSpec.describe MyTraceLight::StructuredLogger do
 
           expect(log_event[:level]).to eql(level)
           expect(log_event[:body]).to eql("Hello Jane it is Monday")
-          expect(log_event[:attributes]["sentry.message.template"]).to eql({ value: "Hello %s it is %s", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.0"]).to eql({ value: "Jane", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.1"]).to eql({ value: "Monday", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.template"]).to eql({ value: "Hello %s it is %s", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.0"]).to eql({ value: "Jane", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.1"]).to eql({ value: "Monday", type: "string" })
         end
 
         it "logs with template parameters and extra attributres" do
@@ -49,9 +49,9 @@ RSpec.describe MyTraceLight::StructuredLogger do
           expect(log_event[:level]).to eql(level)
           expect(log_event[:body]).to eql("Hello Jane it is Monday")
           expect(log_event[:attributes][:extra]).to eql({ value: 312, type: "integer" })
-          expect(log_event[:attributes]["sentry.message.template"]).to eql({ value: "Hello %s it is %s", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.0"]).to eql({ value: "Jane", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.1"]).to eql({ value: "Monday", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.template"]).to eql({ value: "Hello %s it is %s", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.0"]).to eql({ value: "Jane", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.1"]).to eql({ value: "Monday", type: "string" })
         end
 
         it "logs with nested hash attributes" do
@@ -102,9 +102,9 @@ RSpec.describe MyTraceLight::StructuredLogger do
 
           expect(log_event[:level]).to eql(level)
           expect(log_event[:body]).to eql("Hello Jane, it is Monday")
-          expect(log_event[:attributes]["sentry.message.template"]).to eql({ value: "Hello %{name}, it is %{day}", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.name"]).to eql({ value: "Jane", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.day"]).to eql({ value: "Monday", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.template"]).to eql({ value: "Hello %{name}, it is %{day}", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.name"]).to eql({ value: "Jane", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.day"]).to eql({ value: "Monday", type: "string" })
         end
 
         it "logs with hash-based template parameters and extra attributes" do
@@ -117,9 +117,9 @@ RSpec.describe MyTraceLight::StructuredLogger do
           expect(log_event[:level]).to eql(level)
           expect(log_event[:body]).to eql("Hello Jane, it is Monday")
           expect(log_event[:attributes][:user_id]).to eql({ value: 123, type: "integer" })
-          expect(log_event[:attributes]["sentry.message.template"]).to eql({ value: "Hello %{name}, it is %{day}", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.name"]).to eql({ value: "Jane", type: "string" })
-          expect(log_event[:attributes]["sentry.message.parameter.day"]).to eql({ value: "Monday", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.template"]).to eql({ value: "Hello %{name}, it is %{day}", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.name"]).to eql({ value: "Jane", type: "string" })
+          expect(log_event[:attributes]["mytracelight.message.parameter.day"]).to eql({ value: "Monday", type: "string" })
         end
 
         it "logs with block syntax for compatibility with ruby Logger" do
@@ -173,8 +173,8 @@ RSpec.describe MyTraceLight::StructuredLogger do
             expect(log_event[:level]).to eql(level)
             expect(log_event[:body]).to eql(malformed_string_default)
 
-            expect(log_event[:attributes]["sentry.message.parameter.user_id"]).to be_nil
-            expect(log_event[:attributes]["sentry.message.parameter.user_agent"]).to be_nil
+            expect(log_event[:attributes]["mytracelight.message.parameter.user_id"]).to be_nil
+            expect(log_event[:attributes]["mytracelight.message.parameter.user_agent"]).to be_nil
           end
 
           it "doesn't choke on malformed UTF-8 in attributes" do
@@ -187,7 +187,7 @@ RSpec.describe MyTraceLight::StructuredLogger do
 
             expect(log_event[:level]).to eql(level)
             expect(log_event[:body]).to include("Valid message")
-            expect(log_event[:attributes]["sentry.message.parameter.user_agent"])
+            expect(log_event[:attributes]["mytracelight.message.parameter.user_agent"])
               .to eql({ value: malformed_string_default, type: "string" })
           end
         end

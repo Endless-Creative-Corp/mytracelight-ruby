@@ -9,14 +9,14 @@ GIT
 PATH
   remote: ../../mytracelight-rails
   specs:
-    mytracelight-rails (7.2.0)
+    mytracelight-rails (1.0.0)
       railties (>= 5.2.0)
-      mytracelight-ruby (~> 7.2.0)
+      mytracelight-ruby (~> 1.0.0)
 
 PATH
   remote: ../../mytracelight-ruby
   specs:
-    mytracelight-ruby (7.2.0)
+    mytracelight-ruby (1.0.0)
       bigdecimal
       concurrent-ruby (~> 1.0, >= 1.0.2)
       logger
@@ -24,8 +24,8 @@ PATH
 PATH
   remote: ..
   specs:
-    mytracelight-sidekiq (7.2.0)
-      mytracelight-ruby (~> 7.2.0)
+    mytracelight-sidekiq (1.0.0)
+      mytracelight-ruby (~> 1.0.0)
       sidekiq (>= 5.0)
 
 GEM
@@ -393,9 +393,9 @@ CHECKSUMS
   ruby-lsp (0.26.11) sha256=4cc8f1587237ff8c9031680b5491df901a82559eeaa1ae96863ffe700b32583d
   ruby-lsp-rspec (0.1.29) sha256=798be579723376cd56b17d32373288fb1163e4cfe2024c7d068516a1cf214ee5
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
-  mytracelight-rails (7.2.0)
-  mytracelight-ruby (7.2.0)
-  mytracelight-sidekiq (7.2.0)
+  mytracelight-rails (1.0.0)
+  mytracelight-ruby (1.0.0)
+  mytracelight-sidekiq (1.0.0)
   sidekiq (5.2.7) sha256=58aa181af3eb30f4f08a362b97ced06bd255996831d8d33b5373053222da3f8c
   simplecov (0.22.0) sha256=fe2622c7834ff23b98066bb0a854284b2729a569ac659f82621fc22ef36213a5
   simplecov-cobertura (3.2.0) sha256=70d702658677fcb20e5aceb6915ccf8bc62ff2ccd38b62b3ad5c9db5c0888740

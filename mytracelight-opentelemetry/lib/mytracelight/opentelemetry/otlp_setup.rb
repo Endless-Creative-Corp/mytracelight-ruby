@@ -59,7 +59,7 @@ module MyTraceLight
           else
             endpoint = "#{@dsn.server}#{@dsn.otlp_traces_endpoint}"
             auth_header = @dsn.generate_auth_header(client: USER_AGENT)
-            headers = { "X-Sentry-Auth" => auth_header }
+            headers = { "X-MyTraceLight-Auth" => auth_header }
             log_debug("[OTLP] Sending traces to #{endpoint}")
 
             ::OpenTelemetry::Exporter::OTLP::Exporter.new(endpoint: endpoint, headers: headers)

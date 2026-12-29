@@ -18,14 +18,14 @@ RSpec.describe MyTraceLight::PropagationContext do
       expect(subject.incoming_trace).to eq(false)
     end
 
-    it "generates correct attributes when incoming sentry-trace and baggage" do
+    it "generates correct attributes when incoming mytracelight-trace and baggage" do
       env = {
-        "sentry-trace" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a",
+        "mytracelight-trace" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a",
         "baggage" => "other-vendor-value-1=foo;bar;baz, "\
-                      "sentry-trace_id=771a43a4192642f0b136d5159a501700, "\
-                      "sentry-public_key=49d0f7386ad645858ae85020e393bef3, "\
-                      "sentry-sample_rate=0.01337, "\
-                      "sentry-user_id=Am%C3%A9lie,  "\
+                      "mytracelight-trace_id=771a43a4192642f0b136d5159a501700, "\
+                      "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, "\
+                      "mytracelight-sample_rate=0.01337, "\
+                      "mytracelight-user_id=Am%C3%A9lie,  "\
                       "other-vendor-value-2=foo;bar;"
       }
 
@@ -45,14 +45,14 @@ RSpec.describe MyTraceLight::PropagationContext do
       })
     end
 
-    it "generates correct attributes when incoming HTTP_SENTRY_TRACE and HTTP_BAGGAGE" do
+    it "generates correct attributes when incoming HTTP_MYTRACELIGHT_TRACE and HTTP_BAGGAGE" do
       env = {
-        "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a",
+        "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a",
         "HTTP_BAGGAGE" => "other-vendor-value-1=foo;bar;baz, "\
-                      "sentry-trace_id=771a43a4192642f0b136d5159a501700, "\
-                      "sentry-public_key=49d0f7386ad645858ae85020e393bef3, "\
-                      "sentry-sample_rate=0.01337, "\
-                      "sentry-user_id=Am%C3%A9lie,  "\
+                      "mytracelight-trace_id=771a43a4192642f0b136d5159a501700, "\
+                      "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, "\
+                      "mytracelight-sample_rate=0.01337, "\
+                      "mytracelight-user_id=Am%C3%A9lie,  "\
                       "other-vendor-value-2=foo;bar;"
       }
 
@@ -72,9 +72,9 @@ RSpec.describe MyTraceLight::PropagationContext do
       })
     end
 
-    it "generates correct attributes when incoming sentry-trace only (from older SDKs)" do
+    it "generates correct attributes when incoming mytracelight-trace only (from older SDKs)" do
       env = {
-        "sentry-trace" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a"
+        "mytracelight-trace" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a"
       }
 
       subject = described_class.new(scope, env)
@@ -88,8 +88,8 @@ RSpec.describe MyTraceLight::PropagationContext do
       expect(subject.baggage.items).to eq({})
     end
 
-    it "ignores incoming sentry-trace without a trace_id" do
-      subject = described_class.new(scope, { "sentry-trace" => "-1" })
+    it "ignores incoming mytracelight-trace without a trace_id" do
+      subject = described_class.new(scope, { "mytracelight-trace" => "-1" })
 
       expect(subject.trace_id.length).to eq(32)
       expect(subject.parent_span_id).to be_nil
@@ -161,11 +161,11 @@ RSpec.describe MyTraceLight::PropagationContext do
     let(:mytracelight_trace) { "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1" }
 
     def make_env(mytracelight_trace:, baggage_org_id: nil)
-      baggage_parts = ["sentry-trace_id=771a43a4192642f0b136d5159a501700"]
-      baggage_parts << "sentry-org_id=#{baggage_org_id}" if baggage_org_id
+      baggage_parts = ["mytracelight-trace_id=771a43a4192642f0b136d5159a501700"]
+      baggage_parts << "mytracelight-org_id=#{baggage_org_id}" if baggage_org_id
 
       {
-        "sentry-trace" => mytracelight_trace,
+        "mytracelight-trace" => mytracelight_trace,
         "baggage" => baggage_parts.join(",")
       }
     end
@@ -321,34 +321,34 @@ RSpec.describe MyTraceLight::PropagationContext do
   end
 
   describe ".extract_mytracelight_trace" do
-    it "extracts valid sentry-trace without whitespace" do
+    it "extracts valid mytracelight-trace without whitespace" do
       mytracelight_trace = "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1"
       result = described_class.extract_mytracelight_trace(mytracelight_trace)
 
       expect(result).to eq(["771a43a4192642f0b136d5159a501700", "7c51afd529da4a2a", true])
     end
 
-    it "extracts valid sentry-trace with leading and trailing whitespace" do
+    it "extracts valid mytracelight-trace with leading and trailing whitespace" do
       mytracelight_trace = "  \t771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1\t  "
       result = described_class.extract_mytracelight_trace(mytracelight_trace)
 
       expect(result).to eq(["771a43a4192642f0b136d5159a501700", "7c51afd529da4a2a", true])
     end
 
-    it "extracts sentry-trace without sampled flag" do
+    it "extracts mytracelight-trace without sampled flag" do
       mytracelight_trace = "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a"
       result = described_class.extract_mytracelight_trace(mytracelight_trace)
 
       expect(result).to eq(["771a43a4192642f0b136d5159a501700", "7c51afd529da4a2a", nil])
     end
 
-    it "returns nil for invalid sentry-trace" do
+    it "returns nil for invalid mytracelight-trace" do
       expect(described_class.extract_mytracelight_trace("invalid")).to be_nil
       expect(described_class.extract_mytracelight_trace("000-000-0")).to be_nil
       expect(described_class.extract_mytracelight_trace("")).to be_nil
     end
 
-    it "returns nil for sentry-trace without a trace_id" do
+    it "returns nil for mytracelight-trace without a trace_id" do
       ["-1", "1", "--1", "-0", "7c51afd529da4a2a-1"].each do |mytracelight_trace|
         expect(described_class.extract_mytracelight_trace(mytracelight_trace)).to be_nil
       end

@@ -361,7 +361,7 @@ RSpec.describe 'MyTraceLight::Rack::CaptureExceptions', when: :rack_available? d
       end
     end
 
-    context "when sentry-trace header is sent" do
+    context "when mytracelight-trace header is sent" do
       let(:external_transaction) do
         MyTraceLight.start_transaction(
           op: "pageload",
@@ -409,7 +409,7 @@ RSpec.describe 'MyTraceLight::Rack::CaptureExceptions', when: :rack_available? d
       end
 
       before do
-        env["HTTP_SENTRY_TRACE"] = trace
+        env["HTTP_MYTRACELIGHT_TRACE"] = trace
       end
 
       let(:transaction) do
@@ -526,10 +526,10 @@ RSpec.describe 'MyTraceLight::Rack::CaptureExceptions', when: :rack_available? d
 
         before do
           env["HTTP_BAGGAGE"] = "other-vendor-value-1=foo;bar;baz, "\
-            "sentry-trace_id=771a43a4192642f0b136d5159a501700, "\
-            "sentry-public_key=49d0f7386ad645858ae85020e393bef3, "\
-            "sentry-sample_rate=0.01337, "\
-            "sentry-user_id=Am%C3%A9lie,  "\
+            "mytracelight-trace_id=771a43a4192642f0b136d5159a501700, "\
+            "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, "\
+            "mytracelight-sample_rate=0.01337, "\
+            "mytracelight-user_id=Am%C3%A9lie,  "\
             "other-vendor-value-2=foo;bar;"
         end
 
@@ -675,7 +675,7 @@ RSpec.describe 'MyTraceLight::Rack::CaptureExceptions', when: :rack_available? d
         expect(mytracelight_events.count).to eq(0)
       end
 
-      context "when sentry-trace header is sent" do
+      context "when mytracelight-trace header is sent" do
         let(:external_transaction) do
           MyTraceLight::Transaction.new(
             op: "pageload",
@@ -686,7 +686,7 @@ RSpec.describe 'MyTraceLight::Rack::CaptureExceptions', when: :rack_available? d
         end
 
         it "doesn't cause the transaction to be recorded" do
-          env["HTTP_SENTRY_TRACE"] = external_transaction.to_mytracelight_trace
+          env["HTTP_MYTRACELIGHT_TRACE"] = external_transaction.to_mytracelight_trace
 
           response = stack.call(env)
 
@@ -854,7 +854,7 @@ RSpec.describe 'MyTraceLight::Rack::CaptureExceptions', when: :rack_available? d
     let(:incoming_prop_context) { MyTraceLight::PropagationContext.new(MyTraceLight::Scope.new) }
     let(:env) do
       {
-        "HTTP_SENTRY_TRACE" => incoming_prop_context.get_traceparent,
+        "HTTP_MYTRACELIGHT_TRACE" => incoming_prop_context.get_traceparent,
         "HTTP_BAGGAGE" => incoming_prop_context.get_baggage.serialize
       }
     end

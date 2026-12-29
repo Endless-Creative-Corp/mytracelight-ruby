@@ -9,20 +9,24 @@
 
 ---
 
-
 [![Gem Version](https://img.shields.io/gem/v/mytracelight-opentelemetry.svg)](https://rubygems.org/gems/mytracelight-opentelemetry)
 [![Gem](https://img.shields.io/gem/dt/mytracelight-opentelemetry.svg)](https://rubygems.org/gems/mytracelight-opentelemetry/)
-[![SemVer](https://api.dependabot.com/badges/compatibility_score?dependency-name=mytracelight-opentelemetry&package-manager=bundler&version-scheme=semver)](https://dependabot.com/compatibility-score.html?dependency-name=mytracelight-opentelemetry&package-manager=bundler&version-scheme=semver)
 
+[Documentation](https://app.mytracelight.my.id/docs) | [Bug Tracker](https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues)
 
-[Documentation](https://docs.mytracelight.my.id/platforms/ruby/guides/opentelemetry/) | [Bug Tracker](https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues) | [Forum](https://forum.mytracelight.my.id/) | IRC: irc.freenode.net, #mytracelight
-
-The official Ruby-language client and integration layer for the [MyTraceLight](https://github.com/getsentry/sentry) error reporting API.
-
+The official Ruby-language client and integration layer for the [MyTraceLight](https://mytracelight.my.id) error reporting API.
 
 ## Getting Started
 
 ### Install
+
+> The gems are not on RubyGems yet. Take them from GitHub:
+>
+> ```ruby
+> git "https://github.com/Endless-Creative-Corp/mytracelight-ruby.git", tag: "v1.0.0", glob: "*/*.gemspec" do
+>   gem "mytracelight-opentelemetry"
+> end
+> ```
 
 ```ruby
 gem "mytracelight-ruby"
@@ -61,3 +65,4 @@ end
 OpenTelemetry.propagation = MyTraceLight::OpenTelemetry::Propagator.new
 ```
 
+Licensed under the MIT License. See LICENSE.txt for copyright notices.

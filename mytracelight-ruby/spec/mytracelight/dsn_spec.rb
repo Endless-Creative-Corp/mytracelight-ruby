@@ -40,7 +40,7 @@ RSpec.describe MyTraceLight::DSN do
 
   describe "#csp_report_uri" do
     it "returns the correct uri" do
-      expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain:3000/api/42/security/?sentry_key=12345")
+      expect(subject.csp_report_uri).to eq("http://mytracelight.localdomain:3000/api/42/security/?mytracelight_key=12345")
     end
   end
 

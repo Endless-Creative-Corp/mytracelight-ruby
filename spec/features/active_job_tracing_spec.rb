@@ -3,7 +3,7 @@
 # End-to-end verification of the ActiveJob distributed-tracing extension
 # this branch adds. Drives the Svelte mini app to click the "Trigger
 # Job" button, which fetches POST /jobs/sample on the Rails mini app.
-# The browser SDK's browserTracing integration propagates sentry-trace +
+# The browser SDK's browserTracing integration propagates mytracelight-trace +
 # baggage to the Rails request; the Rails AJ extension emits a
 # queue.publish span on the http.server transaction at enqueue, and a
 # queue.process consumer transaction when the :async pool runs the
@@ -22,10 +22,10 @@ RSpec.describe "ActiveJob distributed tracing", type: :e2e, if: Test::Helper.act
     http_txn, job_txn = wait_for_trace
 
     # The http.server transaction must have been entered with a
-    # sentry-trace header — proof the browser SDK propagated tracing
+    # mytracelight-trace header — proof the browser SDK propagated tracing
     # state to the Rails request.
     headers = http_txn.dig("request", "headers") || {}
-    mytracelight_trace = headers["Sentry-Trace"] || headers["sentry-trace"]
+    mytracelight_trace = headers["Mytracelight-Trace"] || headers["mytracelight-trace"]
     expect(mytracelight_trace).to match(/^[a-f0-9]{32}-[a-f0-9]{16}(-[01])?$/)
     incoming_trace_id = mytracelight_trace.split("-").first
 

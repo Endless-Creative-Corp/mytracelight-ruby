@@ -20,7 +20,7 @@ module MyTraceLight
         max_items: configuration.max_metric_events || DEFAULT_MAX_METRICS,
         max_items_before_drop: MAX_METRICS_BEFORE_DROP,
         envelope_type: "trace_metric",
-        envelope_content_type: "application/vnd.sentry.items.trace-metric+json",
+        envelope_content_type: "application/vnd.mytracelight.items.trace-metric+json",
         before_send: :before_send_metric
       )
     end

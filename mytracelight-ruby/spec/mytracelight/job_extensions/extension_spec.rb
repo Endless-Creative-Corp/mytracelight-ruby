@@ -15,7 +15,7 @@ RSpec.describe MyTraceLight::JobExtensions::Extension do
   let(:exception) { RuntimeError.new("boom") }
   let(:string_io) { StringIO.new }
   let(:foreign_trace_id) { "a" * 32 }
-  let(:foreign_trace_headers) { { "sentry-trace" => "#{foreign_trace_id}-#{"b" * 16}-1" } }
+  let(:foreign_trace_headers) { { "mytracelight-trace" => "#{foreign_trace_id}-#{"b" * 16}-1" } }
 
   def build_extension(**hooks)
     Class.new(described_class) do
@@ -99,7 +99,7 @@ RSpec.describe MyTraceLight::JobExtensions::Extension do
 
     it "carries no trace headers and leaves the payload unchanged by default" do
       expect(extension.extract_trace_headers(job: job)).to eq({})
-      expect(extension.inject_trace_headers(job: job, payload: payload, headers: { "sentry-trace" => "trace" })).to equal(payload)
+      expect(extension.inject_trace_headers(job: job, payload: payload, headers: { "mytracelight-trace" => "trace" })).to equal(payload)
     end
 
     it "reports an exception only when the backend will not retry the job" do
@@ -330,7 +330,7 @@ RSpec.describe MyTraceLight::JobExtensions::Extension do
 
       it "omits latency from an unsampled delivery's error when the caller is sampled" do
         scope.set_span(MyTraceLight.start_transaction(name: "worker", op: "worker", sampled: true))
-        headers = { "sentry-trace" => "#{foreign_trace_id}-#{"b" * 16}-0" }
+        headers = { "mytracelight-trace" => "#{foreign_trace_id}-#{"b" * 16}-0" }
         transaction = sampling_extension.start_job(scope: scope, job: job, trace_headers: headers)
 
         event = capture(sampling_extension)

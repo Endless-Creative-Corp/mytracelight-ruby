@@ -7,11 +7,11 @@ module MyTraceLight
   class HTTPTransport < Transport
     GZIP_ENCODING = "gzip"
     GZIP_THRESHOLD = 1024 * 30
-    CONTENT_TYPE = "application/x-sentry-envelope"
+    CONTENT_TYPE = "application/x-mytracelight-envelope"
 
     DEFAULT_DELAY = 60
     RETRY_AFTER_HEADER = "retry-after"
-    RATE_LIMIT_HEADER = "x-sentry-rate-limits"
+    RATE_LIMIT_HEADER = "x-mytracelight-rate-limits"
     USER_AGENT = "mytracelight-ruby/#{MyTraceLight::VERSION}"
 
     # The list of errors ::Net::HTTP is known to raise
@@ -43,7 +43,7 @@ module MyTraceLight
       }
 
       auth_header = generate_auth_header
-      headers["X-Sentry-Auth"] = auth_header if auth_header
+      headers["X-MyTraceLight-Auth"] = auth_header if auth_header
 
       response = do_request(endpoint, headers, data)
 
@@ -61,7 +61,7 @@ module MyTraceLight
       else
         error_info = "the server responded with status #{response.code}"
         error_info += "\nbody: #{response.body}"
-        error_info += " Error in headers is: #{response['x-sentry-error']}" if response["x-sentry-error"]
+        error_info += " Error in headers is: #{response['x-mytracelight-error']}" if response["x-mytracelight-error"]
 
         raise MyTraceLight::ExternalError, error_info
       end

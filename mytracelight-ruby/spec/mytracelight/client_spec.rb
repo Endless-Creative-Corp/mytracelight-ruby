@@ -232,10 +232,10 @@ RSpec.describe MyTraceLight::Client do
     it "correct dynamic_sampling_context when incoming baggage header" do
       baggage = MyTraceLight::Baggage.from_incoming_header(
         "other-vendor-value-1=foo;bar;baz, "\
-        "sentry-trace_id=771a43a4192642f0b136d5159a501700, "\
-        "sentry-public_key=49d0f7386ad645858ae85020e393bef3, "\
-        "sentry-sample_rate=0.01337, "\
-        "sentry-user_id=Am%C3%A9lie,  "\
+        "mytracelight-trace_id=771a43a4192642f0b136d5159a501700, "\
+        "mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, "\
+        "mytracelight-sample_rate=0.01337, "\
+        "mytracelight-user_id=Am%C3%A9lie,  "\
         "other-vendor-value-2=foo;bar;"
       )
 

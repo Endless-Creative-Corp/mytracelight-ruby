@@ -311,7 +311,7 @@ RSpec.describe MyTraceLight::Faraday do
               "http.request.method" => "GET"
             })
 
-            expect(response.headers.key?("sentry-trace")).to eq(false)
+            expect(response.headers.key?("mytracelight-trace")).to eq(false)
             expect(response.headers.key?("baggage")).to eq(false)
           end
         end
@@ -339,7 +339,7 @@ RSpec.describe MyTraceLight::Faraday do
               "http.request.method" => "GET"
             })
 
-            expect(response.env.request_headers.key?("sentry-trace")).to eq(true)
+            expect(response.env.request_headers.key?("mytracelight-trace")).to eq(true)
             expect(response.env.request_headers.key?("baggage")).to eq(true)
           end
         end
@@ -367,7 +367,7 @@ RSpec.describe MyTraceLight::Faraday do
               "http.request.method" => "GET"
             })
 
-            expect(response.env.request_headers.key?("sentry-trace")).to eq(true)
+            expect(response.env.request_headers.key?("mytracelight-trace")).to eq(true)
             expect(response.env.request_headers.key?("baggage")).to eq(true)
           end
         end

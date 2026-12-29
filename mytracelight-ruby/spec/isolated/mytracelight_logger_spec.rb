@@ -71,7 +71,6 @@ RSpec.describe "MyTraceLight::Breadcrumbs::MyTraceLightLogger" do
       logger.info("foo")
     end
 
-    # see https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/1858
     unless RUBY_PLATFORM == "java"
       it "noops on thread with cloned hub" do
         mutex = Mutex.new

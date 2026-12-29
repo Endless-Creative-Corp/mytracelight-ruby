@@ -36,9 +36,9 @@ module MyTraceLight
     # @return [Float, nil]
     attr_reader :sample_rand
 
-    # Extract the trace_id, parent_span_id and parent_sampled values from a sentry-trace header.
+    # Extract the trace_id, parent_span_id and parent_sampled values from a mytracelight-trace header.
     #
-    # @param mytracelight_trace [String] the sentry-trace header value from the previous transaction.
+    # @param mytracelight_trace [String] the mytracelight-trace header value from the previous transaction.
     # @return [Array, nil]
     def self.extract_mytracelight_trace(mytracelight_trace)
       value = mytracelight_trace.to_s.strip
@@ -129,7 +129,7 @@ module MyTraceLight
       @sample_rand = nil
 
       if env
-        mytracelight_trace_header = env["HTTP_SENTRY_TRACE"] || env[MYTRACELIGHT_TRACE_HEADER_NAME]
+        mytracelight_trace_header = env["HTTP_MYTRACELIGHT_TRACE"] || env[MYTRACELIGHT_TRACE_HEADER_NAME]
         baggage_header = env["HTTP_BAGGAGE"] || env[BAGGAGE_HEADER_NAME]
 
         if mytracelight_trace_header
@@ -140,7 +140,7 @@ module MyTraceLight
               if baggage_header && !baggage_header.empty?
                 Baggage.from_incoming_header(baggage_header)
               else
-                # If there's an incoming sentry-trace but no incoming baggage header,
+                # If there's an incoming mytracelight-trace but no incoming baggage header,
                 # for instance in traces coming from older SDKs,
                 # baggage will be empty and frozen and won't be populated as head SDK.
                 Baggage.new({})
@@ -172,7 +172,7 @@ module MyTraceLight
       }
     end
 
-    # Returns the sentry-trace header from the propagation context.
+    # Returns the mytracelight-trace header from the propagation context.
     # @return [String]
     def get_traceparent
       "#{trace_id}-#{span_id}"

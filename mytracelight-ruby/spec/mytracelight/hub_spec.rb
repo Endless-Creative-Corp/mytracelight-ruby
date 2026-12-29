@@ -278,7 +278,6 @@ RSpec.describe MyTraceLight::Hub do
       end
     end
 
-    # see https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/1323
     it "don't causes error when the exception's message is nil" do
       allow(exception).to receive(:message)
 
@@ -735,8 +734,8 @@ RSpec.describe MyTraceLight::Hub do
       context "with sample_rand in baggage" do
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-            "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.123456"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+            "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.123456"
           }
         end
 
@@ -772,8 +771,8 @@ RSpec.describe MyTraceLight::Hub do
       context "without sample_rand in baggage" do
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-            "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+            "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700"
           }
         end
 
@@ -798,8 +797,8 @@ RSpec.describe MyTraceLight::Hub do
 
         let(:env) do
           {
-            "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-            "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.123456"
+            "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+            "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.123456"
           }
         end
 

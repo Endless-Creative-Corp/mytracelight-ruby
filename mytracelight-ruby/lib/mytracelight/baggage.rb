@@ -5,8 +5,8 @@ require "cgi/escape"
 module MyTraceLight
   # A {https://www.w3.org/TR/baggage W3C Baggage Header} implementation.
   class Baggage
-    MYTRACELIGHT_PREFIX = "sentry-"
-    MYTRACELIGHT_PREFIX_REGEX = /^sentry-/
+    MYTRACELIGHT_PREFIX = "mytracelight-"
+    MYTRACELIGHT_PREFIX_REGEX = /^mytracelight-/
 
     # @return [Hash]
     attr_reader :items
@@ -21,7 +21,7 @@ module MyTraceLight
 
     # Creates a Baggage object from an incoming W3C Baggage header string.
     #
-    # MyTraceLight items are identified with the 'sentry-' prefix and stored in a hash.
+    # MyTraceLight items are identified with the 'mytracelight-' prefix and stored in a hash.
     # The presence of a MyTraceLight item makes the baggage object immutable.
     #
     # @param header [String] The incoming Baggage header string.
@@ -40,7 +40,7 @@ module MyTraceLight
         baggage_key = key.split("-")[1]
         next unless baggage_key
 
-        items[CGI.unescape(baggage_key)] = CGI.unescape(val)
+        items[CGI.unescape(baggage_key, Encoding::UTF_8)] = CGI.unescape(val, Encoding::UTF_8)
         mutable = false
       end
 
@@ -53,7 +53,7 @@ module MyTraceLight
       @mutable = false
     end
 
-    # A {https://docs.mytracelight.my.id/develop/sdk/performance/dynamic-sampling-context/#envelope-header Dynamic Sampling Context}
+    # A Dynamic Sampling Context
     # hash to be used in the trace envelope header.
     # @return [Hash]
     def dynamic_sampling_context

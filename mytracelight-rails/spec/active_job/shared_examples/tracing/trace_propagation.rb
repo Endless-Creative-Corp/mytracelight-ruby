@@ -31,8 +31,8 @@ RSpec.shared_examples "an ActiveJob backend that propagates trace context throug
           end
         end
         trace_id = "a" * 32
-        baggage = "sentry-trace_id=#{trace_id},sentry-release=upstream,sentry-public_key=12345"
-        MyTraceLight.continue_trace({ "HTTP_SENTRY_TRACE" => "#{trace_id}-#{'b' * 16}-1", "HTTP_BAGGAGE" => baggage })
+        baggage = "mytracelight-trace_id=#{trace_id},mytracelight-release=upstream,mytracelight-public_key=12345"
+        MyTraceLight.continue_trace({ "HTTP_MYTRACELIGHT_TRACE" => "#{trace_id}-#{'b' * 16}-1", "HTTP_BAGGAGE" => baggage })
 
         reporting_job.perform_later
         MyTraceLight.get_current_scope.clear
@@ -40,20 +40,20 @@ RSpec.shared_examples "an ActiveJob backend that propagates trace context throug
 
         event = mytracelight_events.find { |entry| entry.is_a?(MyTraceLight::ErrorEvent) && entry.message == "propagated" }
         expect(event.contexts.dig(:trace, :trace_id)).to eq(trace_id)
-        expect(event.extra[:headers]["sentry-trace"]).to start_with(trace_id)
-        expect(event.extra[:headers]["baggage"]).to include("sentry-release=upstream", "sentry-trace_id=#{trace_id}")
+        expect(event.extra[:headers]["mytracelight-trace"]).to start_with(trace_id)
+        expect(event.extra[:headers]["baggage"]).to include("mytracelight-release=upstream", "mytracelight-trace_id=#{trace_id}")
       end
     end
   end
 
-  it "injects both sentry-trace and baggage propagation headers into the serialized payload" do
+  it "injects both mytracelight-trace and baggage propagation headers into the serialized payload" do
     within_parent_transaction do
       successful_job.perform_later
     end
 
     headers = last_enqueued_payload["_mytracelight"]["trace_propagation_headers"]
-    expect(headers.keys).to include("sentry-trace", "baggage")
-    expect(headers["sentry-trace"]).not_to be_empty
+    expect(headers.keys).to include("mytracelight-trace", "baggage")
+    expect(headers["mytracelight-trace"]).not_to be_empty
     expect(headers["baggage"]).not_to be_empty
   end
 

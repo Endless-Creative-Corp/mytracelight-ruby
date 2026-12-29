@@ -110,7 +110,7 @@ RSpec.describe "rate limiting" do
     end
 
     shared_examples "rate limiting headers handling" do
-      context "with x-sentry-rate-limits header" do
+      context "with x-mytracelight-rate-limits header" do
         now = Time.now
 
         [
@@ -140,7 +140,7 @@ RSpec.describe "rate limiting" do
         ].each do |pair|
           context "with header value: '#{pair[:header]}'" do
             let(:headers) do
-              { "x-sentry-rate-limits" => pair[:header] }
+              { "x-mytracelight-rate-limits" => pair[:header] }
             end
 
             it "parses the header into correct limits" do
@@ -152,7 +152,7 @@ RSpec.describe "rate limiting" do
 
         context "when receiving a greater value for a present category" do
           let(:headers) do
-            { "x-sentry-rate-limits" => "120:error:organization" }
+            { "x-mytracelight-rate-limits" => "120:error:organization" }
           end
 
           before do
@@ -167,7 +167,7 @@ RSpec.describe "rate limiting" do
 
         context "when receiving a smaller value for a present category" do
           let(:headers) do
-            { "x-sentry-rate-limits" => "10:error:organization" }
+            { "x-mytracelight-rate-limits" => "10:error:organization" }
           end
 
           before do
@@ -208,12 +208,12 @@ RSpec.describe "rate limiting" do
         end
       end
 
-      context "with both x-sentry-rate-limits and retry-after headers" do
+      context "with both x-mytracelight-rate-limits and retry-after headers" do
         let(:headers) do
-          { "x-sentry-rate-limits" => "42:error:organization", "retry-after" => "42" }
+          { "x-mytracelight-rate-limits" => "42:error:organization", "retry-after" => "42" }
         end
 
-        it "parses x-sentry-rate-limits first" do
+        it "parses x-mytracelight-rate-limits first" do
           now = Time.now
 
           send_data_and_verify_response(now)

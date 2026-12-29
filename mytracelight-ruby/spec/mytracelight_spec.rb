@@ -303,7 +303,7 @@ RSpec.describe MyTraceLight do
 
       it "sends the event to spotlight too", webmock: false do
         mytracelight_stub_request(build_fake_response("200")) do |request, http_obj|
-          expect(request["Content-Type"]).to eq("application/x-sentry-envelope")
+          expect(request["Content-Type"]).to eq("application/x-mytracelight-envelope")
           expect(request["Content-Encoding"]).to eq("gzip")
           expect(http_obj.address).to eq("localhost")
           expect(http_obj.port).to eq(8969)
@@ -528,7 +528,7 @@ RSpec.describe MyTraceLight do
       expect(log_event[:span_id]).to eq(span.span_id)
     end
 
-    it "includes sentry.origin attribute when origin is provided" do
+    it "includes mytracelight.origin attribute when origin is provided" do
       expect do
         described_class.capture_log("Database query executed", level: :info, origin: "auto.log.rails.log_subscriber")
       end.to_not change { mytracelight_events.count }
@@ -541,11 +541,11 @@ RSpec.describe MyTraceLight do
 
       expect(log_event[:level]).to eq("info")
       expect(log_event[:body]).to eq("Database query executed")
-      expect(log_event[:attributes]).to have_key("sentry.origin")
-      expect(log_event[:attributes]["sentry.origin"]).to eq({ value: "auto.log.rails.log_subscriber", type: "string" })
+      expect(log_event[:attributes]).to have_key("mytracelight.origin")
+      expect(log_event[:attributes]["mytracelight.origin"]).to eq({ value: "auto.log.rails.log_subscriber", type: "string" })
     end
 
-    it "does not include sentry.origin attribute when origin is not provided" do
+    it "does not include mytracelight.origin attribute when origin is not provided" do
       expect do
         described_class.capture_log("Manual log message", level: :info)
       end.to_not change { mytracelight_events.count }
@@ -558,7 +558,7 @@ RSpec.describe MyTraceLight do
 
       expect(log_event[:level]).to eq("info")
       expect(log_event[:body]).to eq("Manual log message")
-      expect(log_event[:attributes]).not_to have_key("sentry.origin")
+      expect(log_event[:attributes]).not_to have_key("mytracelight.origin")
     end
   end
 
@@ -608,12 +608,12 @@ RSpec.describe MyTraceLight do
         unsampled_trace = "d298e6b033f84659928a2267c3879aaa-2a35b8e9a1b974f4-0"
         not_sampled_trace = "d298e6b033f84659928a2267c3879aaa-2a35b8e9a1b974f4-"
 
-        transaction = MyTraceLight.continue_trace({ "sentry-trace" => sampled_trace }, op: "rack.request", name: "/payment")
+        transaction = MyTraceLight.continue_trace({ "mytracelight-trace" => sampled_trace }, op: "rack.request", name: "/payment")
         described_class.start_transaction(transaction: transaction)
 
         expect(transaction.sampled).to eq(true)
 
-        transaction = MyTraceLight.continue_trace({ "sentry-trace" => unsampled_trace }, op: "rack.request", name: "/payment")
+        transaction = MyTraceLight.continue_trace({ "mytracelight-trace" => unsampled_trace }, op: "rack.request", name: "/payment")
         described_class.start_transaction(transaction: transaction)
 
         expect(transaction.sampled).to eq(false)
@@ -995,7 +995,7 @@ RSpec.describe MyTraceLight do
     it "returns the csp_report_uri generated from the main Configuration" do
       expect(MyTraceLight.configuration).to receive(:csp_report_uri).and_call_original
 
-      expect(described_class.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?sentry_key=12345&mytracelight_environment=development")
+      expect(described_class.csp_report_uri).to eq("http://mytracelight.localdomain/api/42/security/?mytracelight_key=12345&mytracelight_environment=development")
     end
   end
 
@@ -1045,7 +1045,7 @@ RSpec.describe MyTraceLight do
       baggage = described_class.get_baggage
       propagation_context = described_class.get_current_scope.propagation_context
 
-      expect(baggage).to eq("sentry-trace_id=#{propagation_context.trace_id},sentry-sample_rand=#{MyTraceLight::Utils::SampleRand.format(propagation_context.sample_rand)},sentry-environment=development,sentry-public_key=12345")
+      expect(baggage).to eq("mytracelight-trace_id=#{propagation_context.trace_id},mytracelight-sample_rand=#{MyTraceLight::Utils::SampleRand.format(propagation_context.sample_rand)},mytracelight-environment=development,mytracelight-public_key=12345")
     end
 
     context "with tracing" do
@@ -1062,24 +1062,24 @@ RSpec.describe MyTraceLight do
 
         baggage = described_class.get_baggage
 
-        expect(baggage).to eq("sentry-trace_id=#{span.trace_id},sentry-sample_rate=1.0,sentry-sample_rand=#{MyTraceLight::Utils::SampleRand.format(transaction.sample_rand)},sentry-sampled=true,sentry-environment=development,sentry-public_key=12345")
+        expect(baggage).to eq("mytracelight-trace_id=#{span.trace_id},mytracelight-sample_rate=1.0,mytracelight-sample_rand=#{MyTraceLight::Utils::SampleRand.format(transaction.sample_rand)},mytracelight-sampled=true,mytracelight-environment=development,mytracelight-public_key=12345")
       end
     end
   end
 
   describe ".get_trace_propagation_headers" do
-    it "returns a Hash of sentry-trace and baggage" do
+    it "returns a Hash of mytracelight-trace and baggage" do
       expect(described_class.get_trace_propagation_headers).to eq({
-        "sentry-trace" => described_class.get_traceparent,
+        "mytracelight-trace" => described_class.get_traceparent,
         "baggage" => described_class.get_baggage
       })
     end
   end
 
   describe ".get_trace_propagation_meta" do
-    it "returns meta tags for sentry-trace and baggage" do
+    it "returns meta tags for mytracelight-trace and baggage" do
       meta = <<~META
-      <meta name="sentry-trace" content="#{described_class.get_traceparent}">
+      <meta name="mytracelight-trace" content="#{described_class.get_traceparent}">
       <meta name="baggage" content="#{described_class.get_baggage}">
       META
 
@@ -1162,7 +1162,7 @@ RSpec.describe MyTraceLight do
       let(:incoming_prop_context) { MyTraceLight::PropagationContext.new(MyTraceLight::Scope.new) }
       let(:env) do
         {
-          "HTTP_SENTRY_TRACE" => incoming_prop_context.get_traceparent,
+          "HTTP_MYTRACELIGHT_TRACE" => incoming_prop_context.get_traceparent,
           "HTTP_BAGGAGE" => incoming_prop_context.get_baggage.serialize
         }
       end
@@ -1204,8 +1204,8 @@ RSpec.describe MyTraceLight do
         context "with sample_rand in incoming baggage" do
           let(:env) do
             {
-              "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-              "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.123456"
+              "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+              "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.123456"
             }
           end
 
@@ -1243,10 +1243,10 @@ RSpec.describe MyTraceLight do
 
         context "with different sample_rand values" do
           [0.000001, 0.123456, 0.500000, 0.999999].each do |sample_rand|
-            it "correctly propagates sentry-sample_rand=#{sample_rand}" do
+            it "correctly propagates mytracelight-sample_rand=#{sample_rand}" do
               env = {
-                "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-                "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=#{sample_rand}"
+                "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+                "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=#{sample_rand}"
               }
 
               transaction = described_class.continue_trace(env, name: "test")
@@ -1258,8 +1258,8 @@ RSpec.describe MyTraceLight do
         context "without sample_rand in incoming baggage" do
           let(:env) do
             {
-              "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-              "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700"
+              "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+              "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700"
             }
           end
 
@@ -1282,8 +1282,8 @@ RSpec.describe MyTraceLight do
         context "with invalid sample_rand in baggage" do
           let(:env) do
             {
-              "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-              "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=1.5"
+              "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+              "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=1.5"
             }
           end
 
@@ -1301,8 +1301,8 @@ RSpec.describe MyTraceLight do
           it "makes consistent sampling decisions based on sample_rand" do
             # Test case where sample_rand < sample_rate (should be sampled)
             env_sampled = {
-              "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-",
-              "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.3"
+              "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-",
+              "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.3"
             }
 
             MyTraceLight.configuration.traces_sample_rate = 0.5
@@ -1312,8 +1312,8 @@ RSpec.describe MyTraceLight do
 
             # Test case where sample_rand >= sample_rate (should not be sampled)
             env_not_sampled = {
-              "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-",
-              "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.7"
+              "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-",
+              "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.7"
             }
 
             transaction_not_sampled = described_class.continue_trace(env_not_sampled, name: "test")

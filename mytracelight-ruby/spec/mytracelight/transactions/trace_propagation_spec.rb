@@ -25,15 +25,15 @@ RSpec.describe "Trace propagation" do
 
       headers = MyTraceLight.get_trace_propagation_headers
 
-      expect(headers).to include("sentry-trace", "baggage")
-      expect(headers["baggage"]).to include("sentry-sample_rand=")
+      expect(headers).to include("mytracelight-trace", "baggage")
+      expect(headers["baggage"]).to include("mytracelight-sample_rand=")
 
       baggage = root_transaction.get_baggage
       sample_rand_from_baggage = baggage.items["sample_rand"]
 
       expect(sample_rand_from_baggage).to match(/\A\d+\.\d{6}\z/)
 
-      mytracelight_trace = headers["sentry-trace"]
+      mytracelight_trace = headers["mytracelight-trace"]
       baggage_header = headers["baggage"]
 
       child_transaction = MyTraceLight.continue_trace(headers)
@@ -49,7 +49,7 @@ RSpec.describe "Trace propagation" do
 
       child_headers = MyTraceLight.get_trace_propagation_headers
 
-      expect(child_headers["baggage"]).to include("sentry-sample_rand=")
+      expect(child_headers["baggage"]).to include("mytracelight-sample_rand=")
 
       child_baggage = started_child.get_baggage
       child_sample_rand = child_baggage.items["sample_rand"]
@@ -59,10 +59,10 @@ RSpec.describe "Trace propagation" do
 
     it "handles missing sample_rand gracefully" do
       mytracelight_trace = "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a"
-      baggage_header = "sentry-trace_id=#{mytracelight_trace},sentry-sample_rate=0.25"
+      baggage_header = "mytracelight-trace_id=#{mytracelight_trace},mytracelight-sample_rate=0.25"
 
       expected_sample_rand = MyTraceLight::Utils::SampleRand.new(trace_id: "771a43a4192642f0b136d5159a501700").generate_from_trace_id
-      transaction = MyTraceLight.continue_trace({ "sentry-trace" => mytracelight_trace, "baggage" => baggage_header })
+      transaction = MyTraceLight.continue_trace({ "mytracelight-trace" => mytracelight_trace, "baggage" => baggage_header })
 
       expect(transaction.sample_rand).to eql(expected_sample_rand)
       expect(transaction.baggage.items["sample_rate"]).to eql("0.25")
@@ -70,10 +70,10 @@ RSpec.describe "Trace propagation" do
 
     it "handles invalid sample_rand in baggage" do
       mytracelight_trace = "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1"
-      baggage_header = "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=1.5"
+      baggage_header = "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=1.5"
 
       expected_sample_rand = MyTraceLight::Utils::SampleRand.new(trace_id: "771a43a4192642f0b136d5159a501700").generate_from_trace_id
-      transaction = MyTraceLight.continue_trace({ "sentry-trace" => mytracelight_trace, "baggage" => baggage_header })
+      transaction = MyTraceLight.continue_trace({ "mytracelight-trace" => mytracelight_trace, "baggage" => baggage_header })
 
       expect(transaction.sample_rand).to eq(expected_sample_rand)
 
@@ -87,8 +87,8 @@ RSpec.describe "Trace propagation" do
 
     it "works with PropagationContext for tracing without performance" do
       env = {
-        "HTTP_SENTRY_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
-        "HTTP_BAGGAGE" => "sentry-trace_id=771a43a4192642f0b136d5159a501700,sentry-sample_rand=0.123456"
+        "HTTP_MYTRACELIGHT_TRACE" => "771a43a4192642f0b136d5159a501700-7c51afd529da4a2a-1",
+        "HTTP_BAGGAGE" => "mytracelight-trace_id=771a43a4192642f0b136d5159a501700,mytracelight-sample_rand=0.123456"
       }
 
       scope = MyTraceLight.get_current_scope

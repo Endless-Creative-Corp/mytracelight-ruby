@@ -560,7 +560,7 @@ RSpec.describe MyTraceLight::Transaction do
 
     context "when incoming baggage with mytracelight items" do
       let(:incoming_baggage) do
-        MyTraceLight::Baggage.from_incoming_header("sentry-trace_id=12345,foo=bar")
+        MyTraceLight::Baggage.from_incoming_header("mytracelight-trace_id=12345,foo=bar")
       end
 
       it "does not populate new baggage" do

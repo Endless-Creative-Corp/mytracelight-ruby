@@ -112,10 +112,10 @@ module MyTraceLight
 
       sdk_meta = telemetry.respond_to?(:integration_meta) ? telemetry.integration_meta : nil
       sdk_meta ||= MyTraceLight.sdk_meta
-      telemetry.attributes["sentry.sdk.name"] ||= sdk_meta[:name] || sdk_meta["name"]
-      telemetry.attributes["sentry.sdk.version"] ||= sdk_meta[:version] || sdk_meta["version"]
-      telemetry.attributes["sentry.environment"] ||= configuration.environment if configuration.environment
-      telemetry.attributes["sentry.release"] ||= configuration.release if configuration.release
+      telemetry.attributes["mytracelight.sdk.name"] ||= sdk_meta[:name] || sdk_meta["name"]
+      telemetry.attributes["mytracelight.sdk.version"] ||= sdk_meta[:version] || sdk_meta["version"]
+      telemetry.attributes["mytracelight.environment"] ||= configuration.environment if configuration.environment
+      telemetry.attributes["mytracelight.release"] ||= configuration.release if configuration.release
       telemetry.attributes["server.address"] ||= configuration.server_name if configuration.server_name
 
       unless user.empty?

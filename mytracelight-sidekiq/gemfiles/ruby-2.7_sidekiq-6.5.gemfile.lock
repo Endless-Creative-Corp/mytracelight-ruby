@@ -9,14 +9,14 @@ GIT
 PATH
   remote: ../../mytracelight-rails
   specs:
-    mytracelight-rails (7.2.0)
+    mytracelight-rails (1.0.0)
       railties (>= 5.2.0)
-      mytracelight-ruby (~> 7.2.0)
+      mytracelight-ruby (~> 1.0.0)
 
 PATH
   remote: ../../mytracelight-ruby
   specs:
-    mytracelight-ruby (7.2.0)
+    mytracelight-ruby (1.0.0)
       bigdecimal
       concurrent-ruby (~> 1.0, >= 1.0.2)
       logger
@@ -24,8 +24,8 @@ PATH
 PATH
   remote: ..
   specs:
-    mytracelight-sidekiq (7.2.0)
-      mytracelight-ruby (~> 7.2.0)
+    mytracelight-sidekiq (1.0.0)
+      mytracelight-ruby (~> 1.0.0)
       sidekiq (>= 5.0)
 
 GEM

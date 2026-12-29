@@ -217,7 +217,7 @@ module MyTraceLight
     # @return [Boolean]
     attr_accessor :strip_backtrace_load_path
 
-    # Insert sentry-trace to outgoing requests' headers
+    # Insert mytracelight-trace to outgoing requests' headers
     # @return [Boolean]
     attr_accessor :propagate_traces
 
@@ -312,7 +312,7 @@ module MyTraceLight
     # @return [Boolean]
     attr_accessor :enable_backpressure_handling
 
-    # Allowlist of outgoing request targets to which sentry-trace and baggage headers are attached.
+    # Allowlist of outgoing request targets to which mytracelight-trace and baggage headers are attached.
     # Default is all (/.*/)
     # @return [Array<String, Regexp>]
     attr_accessor :trace_propagation_targets
@@ -425,7 +425,6 @@ module MyTraceLight
 
     # These exceptions could enter Puma's `lowlevel_error_handler` callback and the SDK's Puma integration
     # But they are mostly considered as noise and should be ignored by default
-    # Please see https://github.com/Endless-Creative-Corp/mytracelight-ruby/pull/2026 for more information
     PUMA_IGNORE_DEFAULT = [
       "Puma::MiniSSL::SSLError",
       "Puma::HttpParserError",

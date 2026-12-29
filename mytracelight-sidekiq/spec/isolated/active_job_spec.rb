@@ -135,7 +135,7 @@ RSpec.describe "ActiveJob jobs on Sidekiq when the Sidekiq adapter is not skippa
     message = removed_job_message
     parent.finish
     MyTraceLight.get_current_scope.clear
-    expect(message["trace_propagation_headers"]).to include("sentry-trace")
+    expect(message["trace_propagation_headers"]).to include("mytracelight-trace")
 
     errors = deliver(message).grep(MyTraceLight::ErrorEvent)
 

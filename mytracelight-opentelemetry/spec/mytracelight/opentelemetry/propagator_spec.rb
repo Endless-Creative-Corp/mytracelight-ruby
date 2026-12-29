@@ -44,13 +44,13 @@ RSpec.describe MyTraceLight::OpenTelemetry::Propagator do
         ::OpenTelemetry::Trace.context_with_span(child_span, parent_context: root_context)
       end
 
-      it 'sets sentry-trace and baggage headers on carrier' do
+      it 'sets mytracelight-trace and baggage headers on carrier' do
         subject.inject(carrier, context: ctx)
 
         span_id = ::OpenTelemetry::Trace.current_span(ctx).context.hex_span_id
         span = span_map[span_id]
 
-        expect(carrier['sentry-trace']).to eq(span.to_mytracelight_trace)
+        expect(carrier['mytracelight-trace']).to eq(span.to_mytracelight_trace)
         expect(carrier['baggage']).to eq(span.to_baggage)
       end
     end
@@ -59,24 +59,24 @@ RSpec.describe MyTraceLight::OpenTelemetry::Propagator do
   describe '#extract' do
     let(:ctx) { ::OpenTelemetry::Context.empty }
 
-    it 'returns unchanged context without sentry-trace' do
+    it 'returns unchanged context without mytracelight-trace' do
       carrier = {}
       updated_ctx = subject.extract(carrier, context: ctx)
       expect(updated_ctx).to eq(ctx)
     end
 
-    it 'returns unchanged context with invalid sentry-trace' do
-      carrier = { 'sentry-trace' => '000-000-0' }
+    it 'returns unchanged context with invalid mytracelight-trace' do
+      carrier = { 'mytracelight-trace' => '000-000-0' }
       updated_ctx = subject.extract(carrier, context: ctx)
       expect(updated_ctx).to eq(ctx)
     end
 
-    context 'with only sentry-trace header' do
+    context 'with only mytracelight-trace header' do
       let(:carrier) do
-        { 'sentry-trace' => 'd4cda95b652f4a1592b449d5929fda1b-6e0c63257de34c92-1' }
+        { 'mytracelight-trace' => 'd4cda95b652f4a1592b449d5929fda1b-6e0c63257de34c92-1' }
       end
 
-      it 'returns context with sentry-trace data' do
+      it 'returns context with mytracelight-trace data' do
         updated_ctx = subject.extract(carrier, context: ctx)
 
         mytracelight_trace_data = updated_ctx[described_class::MYTRACELIGHT_TRACE_KEY]
@@ -109,15 +109,15 @@ RSpec.describe MyTraceLight::OpenTelemetry::Propagator do
       end
     end
 
-    context 'with sentry-trace and baggage headers' do
+    context 'with mytracelight-trace and baggage headers' do
       let(:carrier) do
         {
-          'sentry-trace' => 'd4cda95b652f4a1592b449d5929fda1b-6e0c63257de34c92-1',
+          'mytracelight-trace' => 'd4cda95b652f4a1592b449d5929fda1b-6e0c63257de34c92-1',
           'baggage' => 'other-vendor-value-1=foo;bar;baz, '\
-                       'sentry-trace_id=d4cda95b652f4a1592b449d5929fda1b, '\
-                       'sentry-public_key=49d0f7386ad645858ae85020e393bef3, '\
-                       'sentry-sample_rate=0.01337, '\
-                       'sentry-user_id=Am%C3%A9lie, '\
+                       'mytracelight-trace_id=d4cda95b652f4a1592b449d5929fda1b, '\
+                       'mytracelight-public_key=49d0f7386ad645858ae85020e393bef3, '\
+                       'mytracelight-sample_rate=0.01337, '\
+                       'mytracelight-user_id=Am%C3%A9lie, '\
                        'other-vendor-value-2=foo;bar;'
         }
       end
@@ -140,7 +140,7 @@ RSpec.describe MyTraceLight::OpenTelemetry::Propagator do
 
   describe '#fields' do
     it 'returns header names' do
-      expect(subject.fields).to eq(['sentry-trace', 'baggage'])
+      expect(subject.fields).to eq(['mytracelight-trace', 'baggage'])
     end
   end
 end

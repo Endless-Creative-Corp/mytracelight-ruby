@@ -21,7 +21,7 @@ module MyTraceLight
 
     # because the extension works by registering the around_perform callback, it should always be run
     # before the application is eager-loaded (before user's jobs register their own callbacks)
-    # See https://github.com/enrichoalkalas01/mytracelight-ruby/issues/1249#issuecomment-853871871 for the detail explanation
+    # See https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/1249#issuecomment-853871871 for the detail explanation
     initializer "mytracelight.extend_active_job", before: :eager_load! do |app|
       ActiveSupport.on_load(:active_job) do
         require "mytracelight/rails/active_job"

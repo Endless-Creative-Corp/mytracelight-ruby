@@ -15,7 +15,7 @@
 [![SemVer](https://api.dependabot.com/badges/compatibility_score?dependency-name=mytracelight-opentelemetry&package-manager=bundler&version-scheme=semver)](https://dependabot.com/compatibility-score.html?dependency-name=mytracelight-opentelemetry&package-manager=bundler&version-scheme=semver)
 
 
-[Documentation](https://docs.mytracelight.my.id/platforms/ruby/guides/opentelemetry/) | [Bug Tracker](https://github.com/enrichoalkalas01/mytracelight-ruby/issues) | [Forum](https://forum.mytracelight.my.id/) | IRC: irc.freenode.net, #mytracelight
+[Documentation](https://docs.mytracelight.my.id/platforms/ruby/guides/opentelemetry/) | [Bug Tracker](https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues) | [Forum](https://forum.mytracelight.my.id/) | IRC: irc.freenode.net, #mytracelight
 
 The official Ruby-language client and integration layer for the [MyTraceLight](https://github.com/getsentry/sentry) error reporting API.
 

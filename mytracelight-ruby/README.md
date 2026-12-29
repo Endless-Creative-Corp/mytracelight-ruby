@@ -88,12 +88,12 @@ To learn more about sampling transactions, please visit the [official documentat
 
 ## Contributing to the SDK
 
-Please make sure to read the [CONTRIBUTING.md](https://github.com/enrichoalkalas01/mytracelight-ruby/blob/main/CONTRIBUTING.md) before making a pull request.
+Please make sure to read the [CONTRIBUTING.md](https://github.com/Endless-Creative-Corp/mytracelight-ruby/blob/main/CONTRIBUTING.md) before making a pull request.
 
 Thanks to everyone who has contributed to this project so far.
 
-<a href="https://github.com/enrichoalkalas01/mytracelight-ruby/graphs/contributors">
-  <img src="https://contributors-img.web.app/image?repo=enrichoalkalas01/mytracelight-ruby" />
+<a href="https://github.com/Endless-Creative-Corp/mytracelight-ruby/graphs/contributors">
+  <img src="https://contributors-img.web.app/image?repo=Endless-Creative-Corp/mytracelight-ruby" />
 </a>
 
 > [!WARNING]

@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+*'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and check only. To publish by hand, untick this and select a tag as the ref.
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Publish order: every integration depends on mytracelight-ruby.
+  GEMS: mytracelight-ruby mytracelight-rails mytracelight-sidekiq mytracelight-delayed_job mytracelight-resque mytracelight-opentelemetry mytracelight-yabeda
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.4'
+      - name: Test mytracelight-ruby
+        working-directory: mytracelight-ruby
+        run: |
+          bundle install
+          bundle exec rake
+      - name: Build gems
+        run: |
+          mkdir -p dist
+          for g in $GEMS; do
+            (cd "$g" && gem build "$g.gemspec" -o "../dist/$g.gem")
+          done
+      - name: Tag matches every gem version
+        run: |
+          for g in $GEMS; do
+            v=$(gem specification "dist/$g.gem" version --yaml | sed -n 's/^version: *//p')
+            echo "$g $v"
+            if [ "$GITHUB_REF_TYPE" = tag ]; then test "$v" = "$GITHUB_REF_NAME"; fi
+          done
+      - name: Install the gems and load the SDK
+        run: |
+          gem install dist/mytracelight-ruby.gem
+          cd /tmp && ruby -e 'require "mytracelight-ruby"; MyTraceLight.init; puts MyTraceLight::VERSION'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gems
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/') && (github.event_name == 'push' || !inputs.dry_run)
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: gems
+          path: dist/
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: '3.4'
+      - uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
+        with:
+          # RubyGems.org account id, only needed while the gems are pending trusted publishers.
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
+      - name: Push gems that are not published yet
+        run: |
+          for g in $GEMS; do
+            v=$GITHUB_REF_NAME
+            if curl -fsS "https://rubygems.org/api/v2/rubygems/$g/versions/$v.json" >/dev/null 2>&1; then
+              echo "$g $v is already published"
+            else
+              gem push "dist/$g.gem"
+            fi
+          done
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

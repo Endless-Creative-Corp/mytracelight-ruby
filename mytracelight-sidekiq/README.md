@@ -13,7 +13,7 @@
 [![Gem Version](https://img.shields.io/gem/v/mytracelight-sidekiq.svg)](https://rubygems.org/gems/mytracelight-sidekiq)
 [![Gem](https://img.shields.io/gem/dt/mytracelight-sidekiq.svg)](https://rubygems.org/gems/mytracelight-sidekiq/)
 
-[Documentation](https://docs.mytracelight.my.id/platforms/ruby/guides/sidekiq/) | [Bug Tracker](https://github.com/enrichoalkalas01/mytracelight-ruby/issues) | [Forum](https://forum.mytracelight.my.id/) | IRC: irc.freenode.net, #mytracelight
+[Documentation](https://docs.mytracelight.my.id/platforms/ruby/guides/sidekiq/) | [Bug Tracker](https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues) | [Forum](https://forum.mytracelight.my.id/) | IRC: irc.freenode.net, #mytracelight
 
 The official Ruby-language client and integration layer for the [MyTraceLight](https://github.com/getsentry/sentry) error reporting API.
 

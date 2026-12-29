@@ -22,7 +22,7 @@ module MyTraceLight
         # In rare edge cases, `MyTraceLight.configuration` might be `nil` here.
         # Hence, we use a safe navigation and fallback to a reasonable default
         # of `true` in case the configuration couldn't be loaded.
-        # See https://github.com/enrichoalkalas01/mytracelight-ruby/issues/2386
+        # See https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/2386
         report_rescued_exceptions = MyTraceLight.configuration&.rails&.report_rescued_exceptions
         return report_rescued_exceptions unless report_rescued_exceptions.nil?
 

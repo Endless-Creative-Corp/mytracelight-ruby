@@ -334,8 +334,8 @@ module MyTraceLight
       session.close
 
       # NOTE: Under some circumstances, session_flusher nilified out of sync
-      #   See: https://github.com/enrichoalkalas01/mytracelight-ruby/issues/2378
-      #   See: https://github.com/enrichoalkalas01/mytracelight-ruby/pull/2396
+      #   See: https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/2378
+      #   See: https://github.com/Endless-Creative-Corp/mytracelight-ruby/pull/2396
       MyTraceLight.session_flusher&.add_session(session)
     end
 

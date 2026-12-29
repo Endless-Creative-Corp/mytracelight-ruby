@@ -13,9 +13,9 @@ Gem::Specification.new do |spec|
   spec.platform = Gem::Platform::RUBY
   spec.required_ruby_version = '>= 2.7'
   spec.extra_rdoc_files = ["README.md", "LICENSE.txt"]
-  spec.files = `git ls-files | grep -Ev '^(spec|benchmarks|examples|test-matrix\.json|\.rubocop\.yml)'`.split("\n")
+  spec.files = `git ls-files`.split("\n").grep_v(/^(spec|benchmarks|examples|gemfiles|test-matrix\.json|\.rubocop\.yml)/)
 
-  github_root_uri = 'https://github.com/enrichoalkalas01/mytracelight-ruby'
+  github_root_uri = 'https://github.com/Endless-Creative-Corp/mytracelight-ruby'
   spec.homepage = "#{github_root_uri}/tree/#{spec.version}/#{spec.name}"
 
   spec.metadata = {
@@ -23,7 +23,7 @@ Gem::Specification.new do |spec|
     "source_code_uri" => spec.homepage,
     "changelog_uri" => "#{github_root_uri}/blob/#{spec.version}/CHANGELOG.md",
     "bug_tracker_uri" => "#{github_root_uri}/issues",
-    "documentation_uri" => "http://www.rubydoc.info/gems/#{spec.name}/#{spec.version}"
+    "documentation_uri" => "https://www.rubydoc.info/gems/#{spec.name}/#{spec.version}"
   }
 
   spec.require_paths = ["lib"]

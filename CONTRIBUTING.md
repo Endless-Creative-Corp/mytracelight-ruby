@@ -117,8 +117,8 @@ In addition to all the steps listed above, you also need to:
 - May need to check related wizard files in the [mytracelight-doc repo].
 
 
-[bug report]: https://github.com/enrichoalkalas01/mytracelight-ruby/issues/new?template=bug_report.md
-[propose a feature]: https://github.com/enrichoalkalas01/mytracelight-ruby/issues/new?template=feature_request.md
-[extension guideline]: https://github.com/enrichoalkalas01/mytracelight-ruby/blob/main/EXTENSION.md
+[bug report]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/new?template=bug_report.md
+[propose a feature]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/new?template=feature_request.md
+[extension guideline]: https://github.com/Endless-Creative-Corp/mytracelight-ruby/blob/main/EXTENSION.md
 [MyTraceLight SDK spec]: https://docs.mytracelight.my.id/develop/sdk/unified-api/
 [mytracelight-doc repo]: https://github.com/getsentry/sentry-docs

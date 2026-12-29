@@ -278,7 +278,7 @@ RSpec.describe MyTraceLight::Hub do
       end
     end
 
-    # see https://github.com/enrichoalkalas01/mytracelight-ruby/issues/1323
+    # see https://github.com/Endless-Creative-Corp/mytracelight-ruby/issues/1323
     it "don't causes error when the exception's message is nil" do
       allow(exception).to receive(:message)
 
